@@ -1,17 +1,23 @@
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
+import { requireSession } from '@/lib/session';
 
 interface ProjectPageProps {
   params: { id: string };
 }
 
 export default async function ProjectPage({ params }: ProjectPageProps) {
+  const session = await requireSession();
+  if (!session) {
+    redirect('/login');
+  }
+
   const project = await prisma.project.findUnique({
     where: { id: params.id },
     include: { assets: true, jobs: true },
   });
 
-  if (!project) {
+  if (!project || project.userId !== session.user.id) {
     notFound();
   }
 

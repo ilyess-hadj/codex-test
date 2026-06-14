@@ -1,8 +1,16 @@
 import Link from 'next/link';
+import { redirect } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
+import { requireSession } from '@/lib/session';
 
 export default async function ProjectsPage() {
+  const session = await requireSession();
+  if (!session) {
+    redirect('/login');
+  }
+
   const projects = await prisma.project.findMany({
+    where: { userId: session.user.id },
     orderBy: { createdAt: 'desc' },
   });
 

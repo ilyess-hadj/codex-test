@@ -1,28 +1,39 @@
 import { NextResponse } from 'next/server';
+import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 import { generationQueue } from '@/lib/queues';
-import type { AssetType } from '@prisma/client';
+import { requireSession } from '@/lib/session';
+
+const createJobSchema = z.object({
+  prompt: z.string().min(1).max(2000),
+  type: z.enum(['TEXT', 'IMAGE', 'VIDEO']),
+  projectId: z.string().cuid().optional(),
+});
 
 export async function POST(request: Request) {
-  const body = await request.json();
-  const { prompt, type, userId, projectId } = body as {
-    prompt?: string;
-    type?: AssetType;
-    userId?: string;
-    projectId?: string;
-  };
+  const session = await requireSession();
+  if (!session) {
+    return NextResponse.json({ error: 'Authentication required.' }, { status: 401 });
+  }
 
-  if (!prompt || !type || !userId) {
-    return NextResponse.json({ error: 'prompt, type, and userId are required.' }, { status: 400 });
+  const body = await request.json();
+  const parsed = createJobSchema.safeParse(body);
+  if (!parsed.success) {
+    return NextResponse.json({ error: 'Invalid input.', details: parsed.error.flatten() }, { status: 400 });
+  }
+
+  const { prompt, type, projectId } = parsed.data;
+  const userId = session.user.id;
+
+  if (projectId) {
+    const project = await prisma.project.findUnique({ where: { id: projectId } });
+    if (!project || project.userId !== userId) {
+      return NextResponse.json({ error: 'Project not found.' }, { status: 404 });
+    }
   }
 
   const job = await prisma.job.create({
-    data: {
-      prompt,
-      type,
-      userId,
-      projectId,
-    },
+    data: { prompt, type, userId, projectId },
   });
 
   await generationQueue.add('generate', {
