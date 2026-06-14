@@ -1,9 +1,19 @@
+import { redirect } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
+import { requireSession } from '@/lib/session';
 
 export default async function DashboardPage() {
-  const projectCount = await prisma.project.count();
-  const jobCount = await prisma.job.count();
+  const session = await requireSession();
+  if (!session) {
+    redirect('/login');
+  }
+
+  const userId = session.user.id;
+
+  const projectCount = await prisma.project.count({ where: { userId } });
+  const jobCount = await prisma.job.count({ where: { userId } });
   const recentJobs = await prisma.job.findMany({
+    where: { userId },
     orderBy: { createdAt: 'desc' },
     take: 5,
   });

@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { useSession } from 'next-auth/react';
 import type { AssetType } from '@prisma/client';
 
 interface GenerateFormProps {
@@ -8,8 +9,8 @@ interface GenerateFormProps {
 }
 
 export default function GenerateForm({ type }: GenerateFormProps) {
+  const { data: session, status } = useSession();
   const [prompt, setPrompt] = useState('');
-  const [userId, setUserId] = useState('');
   const [projectId, setProjectId] = useState('');
   const [message, setMessage] = useState('');
 
@@ -17,10 +18,15 @@ export default function GenerateForm({ type }: GenerateFormProps) {
     event.preventDefault();
     setMessage('');
 
+    if (status !== 'authenticated') {
+      setMessage('Please log in first.');
+      return;
+    }
+
     const response = await fetch('/api/jobs', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt, type, userId, projectId: projectId || undefined }),
+      body: JSON.stringify({ prompt, type, projectId: projectId || undefined }),
     });
 
     if (!response.ok) {
@@ -33,6 +39,14 @@ export default function GenerateForm({ type }: GenerateFormProps) {
     setMessage('Job queued successfully.');
   }
 
+  if (status === 'loading') {
+    return <p className="text-sm text-slate-400">Loading…</p>;
+  }
+
+  if (status === 'unauthenticated') {
+    return <p className="text-sm text-rose-400">Please log in to generate content.</p>;
+  }
+
   return (
     <form className="space-y-4" onSubmit={handleSubmit}>
       <label className="block text-sm">
@@ -42,15 +56,6 @@ export default function GenerateForm({ type }: GenerateFormProps) {
           rows={4}
           value={prompt}
           onChange={(event) => setPrompt(event.target.value)}
-          required
-        />
-      </label>
-      <label className="block text-sm">
-        User ID
-        <input
-          className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2"
-          value={userId}
-          onChange={(event) => setUserId(event.target.value)}
           required
         />
       </label>
