@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import type { AssetType } from '@prisma/client';
+import FormInput from '@/components/ui/FormInput';
 
 interface GenerateFormProps {
   type: AssetType;
@@ -35,33 +36,9 @@ export default function GenerateForm({ type }: GenerateFormProps) {
 
   return (
     <form className="space-y-4" onSubmit={handleSubmit}>
-      <label className="block text-sm">
-        Prompt
-        <textarea
-          className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2"
-          rows={4}
-          value={prompt}
-          onChange={(event) => setPrompt(event.target.value)}
-          required
-        />
-      </label>
-      <label className="block text-sm">
-        User ID
-        <input
-          className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2"
-          value={userId}
-          onChange={(event) => setUserId(event.target.value)}
-          required
-        />
-      </label>
-      <label className="block text-sm">
-        Project ID (optional)
-        <input
-          className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2"
-          value={projectId}
-          onChange={(event) => setProjectId(event.target.value)}
-        />
-      </label>
+      <FormInput label="Prompt" value={prompt} onChange={setPrompt} multiline required />
+      <FormInput label="User ID" value={userId} onChange={setUserId} required />
+      <FormInput label="Project ID (optional)" value={projectId} onChange={setProjectId} />
       {message ? <p className="text-sm text-emerald-400">{message}</p> : null}
       <button className="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold" type="submit">
         Queue {type.toLowerCase()} job

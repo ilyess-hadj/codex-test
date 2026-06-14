@@ -1,8 +1,11 @@
+import Card from '@/components/ui/Card';
+import PageHeading from '@/components/ui/PageHeading';
+
 export default function AgentPage() {
   return (
     <div className="space-y-6">
-      <h1 className="text-2xl font-semibold">Agent Console</h1>
-      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6 text-sm text-slate-300">
+      <PageHeading>Agent Console</PageHeading>
+      <Card className="text-sm text-slate-300">
         <p>
           Use this space to orchestrate multi-step creative workflows. Wire this page into the
           n8n trigger endpoints or to watch job events from BullMQ.
@@ -12,7 +15,7 @@ export default function AgentPage() {
           <li>Receive callbacks at <code>/api/n8n/callback</code>.</li>
           <li>Monitor queued jobs in the worker logs.</li>
         </ul>
-      </div>
+      </Card>
     </div>
   );
 }

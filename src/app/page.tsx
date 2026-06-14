@@ -1,9 +1,10 @@
 import Link from 'next/link';
+import Card from '@/components/ui/Card';
 
 export default function HomePage() {
   return (
     <section className="space-y-6">
-      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-8">
+      <Card className="p-8">
         <h1 className="text-3xl font-semibold">DreamHub MVP</h1>
         <p className="mt-2 text-slate-300">
           A starter for creative generation workflows with projects, jobs, and mock providers.
@@ -16,7 +17,7 @@ export default function HomePage() {
             View projects
           </Link>
         </div>
-      </div>
+      </Card>
     </section>
   );
 }

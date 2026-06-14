@@ -1,4 +1,5 @@
 import { prisma } from '@/lib/prisma';
+import Card from '@/components/ui/Card';
 
 export default async function DashboardPage() {
   const projectCount = await prisma.project.count();
@@ -11,16 +12,16 @@ export default async function DashboardPage() {
   return (
     <div className="space-y-8">
       <div className="grid gap-4 md:grid-cols-2">
-        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+        <Card>
           <p className="text-sm text-slate-400">Projects</p>
           <p className="mt-2 text-3xl font-semibold">{projectCount}</p>
-        </div>
-        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+        </Card>
+        <Card>
           <p className="text-sm text-slate-400">Jobs queued</p>
           <p className="mt-2 text-3xl font-semibold">{jobCount}</p>
-        </div>
+        </Card>
       </div>
-      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+      <Card>
         <h2 className="text-xl font-semibold">Recent Jobs</h2>
         <ul className="mt-4 space-y-2 text-sm text-slate-300">
           {recentJobs.length === 0 ? (
@@ -34,7 +35,7 @@ export default async function DashboardPage() {
             ))
           )}
         </ul>
-      </div>
+      </Card>
     </div>
   );
 }

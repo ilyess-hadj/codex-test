@@ -1,5 +1,6 @@
 import { NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
+import { parseBody, apiError } from '@/lib/api-utils';
 
 export async function GET() {
   const projects = await prisma.project.findMany({
@@ -8,12 +9,16 @@ export async function GET() {
   return NextResponse.json(projects);
 }
 
+interface CreateProjectPayload {
+  name?: string;
+  userId?: string;
+}
+
 export async function POST(request: Request) {
-  const body = await request.json();
-  const { name, userId } = body as { name?: string; userId?: string };
+  const { name, userId } = await parseBody<CreateProjectPayload>(request);
 
   if (!name || !userId) {
-    return NextResponse.json({ error: 'name and userId are required.' }, { status: 400 });
+    return apiError('name and userId are required.', 400);
   }
 
   const project = await prisma.project.create({
