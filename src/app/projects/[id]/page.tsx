@@ -1,5 +1,6 @@
 import { notFound } from 'next/navigation';
 import { prisma } from '@/lib/prisma';
+import Card from '@/components/ui/Card';
 
 interface ProjectPageProps {
   params: { id: string };
@@ -17,12 +18,12 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
 
   return (
     <div className="space-y-6">
-      <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+      <Card>
         <h1 className="text-2xl font-semibold">{project.name}</h1>
         <p className="mt-2 text-sm text-slate-400">Assets: {project.assets.length}</p>
-      </div>
+      </Card>
       <div className="grid gap-6 md:grid-cols-2">
-        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+        <Card>
           <h2 className="text-lg font-semibold">Assets</h2>
           <ul className="mt-4 space-y-2 text-sm text-slate-300">
             {project.assets.length === 0 ? (
@@ -36,8 +37,8 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               ))
             )}
           </ul>
-        </div>
-        <div className="rounded-2xl border border-slate-800 bg-slate-900 p-6">
+        </Card>
+        <Card>
           <h2 className="text-lg font-semibold">Jobs</h2>
           <ul className="mt-4 space-y-2 text-sm text-slate-300">
             {project.jobs.length === 0 ? (
@@ -52,7 +53,7 @@ export default async function ProjectPage({ params }: ProjectPageProps) {
               ))
             )}
           </ul>
-        </div>
+        </Card>
       </div>
     </div>
   );

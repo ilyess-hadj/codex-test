@@ -1,5 +1,7 @@
 import Link from 'next/link';
 import { prisma } from '@/lib/prisma';
+import Card from '@/components/ui/Card';
+import PageHeading from '@/components/ui/PageHeading';
 
 export default async function ProjectsPage() {
   const projects = await prisma.project.findMany({
@@ -9,7 +11,7 @@ export default async function ProjectsPage() {
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-semibold">Projects</h1>
+        <PageHeading>Projects</PageHeading>
         <Link className="rounded-full border border-slate-700 px-4 py-2 text-sm" href="/generate/text">
           New Generation
         </Link>

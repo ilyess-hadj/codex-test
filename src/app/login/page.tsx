@@ -2,6 +2,8 @@
 
 import { useState } from 'react';
 import { signIn } from 'next-auth/react';
+import Card from '@/components/ui/Card';
+import FormInput from '@/components/ui/FormInput';
 
 export default function LoginPage() {
   const [email, setEmail] = useState('');
@@ -26,34 +28,16 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md rounded-2xl border border-slate-800 bg-slate-900 p-8">
+    <Card className="mx-auto max-w-md p-8">
       <h1 className="text-2xl font-semibold">Login</h1>
       <form className="mt-6 space-y-4" onSubmit={handleSubmit}>
-        <label className="block text-sm">
-          Email
-          <input
-            className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2"
-            type="email"
-            value={email}
-            onChange={(event) => setEmail(event.target.value)}
-            required
-          />
-        </label>
-        <label className="block text-sm">
-          Password
-          <input
-            className="mt-2 w-full rounded-lg border border-slate-700 bg-slate-950 px-3 py-2"
-            type="password"
-            value={password}
-            onChange={(event) => setPassword(event.target.value)}
-            required
-          />
-        </label>
+        <FormInput label="Email" type="email" value={email} onChange={setEmail} required />
+        <FormInput label="Password" type="password" value={password} onChange={setPassword} required />
         {error ? <p className="text-sm text-rose-400">{error}</p> : null}
         <button className="w-full rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold" type="submit">
           Sign in
         </button>
       </form>
-    </div>
+    </Card>
   );
 }
