@@ -12,15 +12,25 @@ export default function RegisterPage() {
     event.preventDefault();
     setMessage('');
 
-    const response = await fetch('/api/auth/register', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ name, email, password }),
-    });
+    let response: Response;
+    try {
+      response = await fetch('/api/auth/register', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, email, password }),
+      });
+    } catch {
+      setMessage('Network error. Please check your connection and try again.');
+      return;
+    }
 
     if (!response.ok) {
-      const data = await response.json();
-      setMessage(data.error ?? 'Registration failed.');
+      try {
+        const data = await response.json();
+        setMessage(data.error ?? 'Registration failed.');
+      } catch {
+        setMessage(`Request failed with status ${response.status}.`);
+      }
       return;
     }
 

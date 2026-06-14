@@ -17,15 +17,25 @@ export default function GenerateForm({ type }: GenerateFormProps) {
     event.preventDefault();
     setMessage('');
 
-    const response = await fetch('/api/jobs', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ prompt, type, userId, projectId: projectId || undefined }),
-    });
+    let response: Response;
+    try {
+      response = await fetch('/api/jobs', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ prompt, type, userId, projectId: projectId || undefined }),
+      });
+    } catch {
+      setMessage('Network error. Please check your connection and try again.');
+      return;
+    }
 
     if (!response.ok) {
-      const data = await response.json();
-      setMessage(data.error ?? 'Failed to queue job.');
+      try {
+        const data = await response.json();
+        setMessage(data.error ?? 'Failed to queue job.');
+      } catch {
+        setMessage(`Request failed with status ${response.status}.`);
+      }
       return;
     }
 
