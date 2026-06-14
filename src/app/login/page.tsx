@@ -12,11 +12,17 @@ export default function LoginPage() {
     event.preventDefault();
     setError('');
 
-    const result = await signIn('credentials', {
-      email,
-      password,
-      redirect: false,
-    });
+    let result;
+    try {
+      result = await signIn('credentials', {
+        email,
+        password,
+        redirect: false,
+      });
+    } catch {
+      setError('Network error. Please check your connection and try again.');
+      return;
+    }
 
     if (result?.error) {
       setError('Invalid credentials.');
