@@ -140,7 +140,8 @@ function drawOverlay(t) {
   for (const [ch, shot, at] of tags) if (k === shot) { const p = screenOf(ch); pill(ov, ch.spec.name, p.x, Math.max(330, p.y), ch.spec.tag, t - at); }
   if (k === 3) for (const ch of [kiwi, kais, taous]) { const p = screenOf(ch); pill(ov, ch.spec.name, p.x, p.y, ch.spec.tag, t - s0 - 0.1); }
   // caption: current word
-  const cur = EV.words.filter((w) => t >= w.t && t < w.t + Math.max(w.d, 0.18) + 0.12).pop();
+  const cutEnd = k + 1 < EV.shots.length ? EV.shots[k + 1] : EV.end;
+  const cur = EV.words.filter((w) => t >= w.t && t < Math.min(cutEnd, w.t + Math.max(w.d, 0.18) + 0.12) && w.t >= s0).pop();
   if (cur) word(ov, cur.w, W / 2, 1400, cur.w.length > 8 ? 104 : 118, cur.hl === 'red' ? '#ff3b30' : cur.hl ? '#ffd60a' : '#ffffff', t - cur.t);
   // CLAC !
   const c = EV.lidClose;
