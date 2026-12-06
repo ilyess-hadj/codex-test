@@ -8,45 +8,60 @@ Ton : comédie de personnages + enquête sourcée. On rit des personnages, jamai
 
 ---
 
-## Le trio
+## La famille (cast v2)
 
-### 1. KAÏS — le vérificateur (le sage)
+Principe de design : chaque perso se lit **en silhouette seule** (petite-ronde / grand-ventru / maigre-touffu), a **un objet-signature**, **une imperfection** (dent en or, poches sous les yeux, appareil dentaire) et **une façon de bouger**.
+
+### 1. NANNA OUARDIA — la mémoire (figure divine, narratrice pas fiable)
 | | |
 |---|---|
-| Rôle | Mène l'enquête. Bon sens, calme absolu. Parle peu, chaque phrase compte. |
-| Apparence | ~25 ans, grand, mince. Long manteau noir ouvert sur sweat gris chiné. **Stylo rouge toujours coincé derrière l'oreille droite.** Sourcil gauche barré d'une fine coupure (vieux souvenir de skate). Carnet à élastique noir. Cheveux noirs courts, frange sur le côté. |
-| Voix | Grave, posée, débit lent. Jamais de cri. |
-| Tic | Clique son stylo rouge deux fois avant de trancher. |
-| Phrase fétiche | **« Source ? »** (un seul mot, sourcil levé — dès que quelqu'un affirme un truc) |
-| Signature de fin | Gros plan, clic-clic du stylo, regard caméra : **« Vérifié. »** |
-| Pouvoir | Retrouve n'importe quel document. Ne s'énerve jamais. |
+| Rôle | Tranche le débat. A « tout vu ». Raconte l'histoire… à sa façon (elle s'y met toujours dedans). |
+| Silhouette | ~78 ans, petite, en poire, légèrement voûtée, grosse tête. |
+| Apparence | Foulard noir à fleurettes, **frange de pompons rouge/jaune/vert**, mèche au henné qui dépasse, nœud et pans dans le dos. **Grosses lunettes rondes dorées** de travers + chaînette. Taqendurt rouge à bandes zigzag, **fouta rayée** nouée à la taille, gilet beige en grosse maille, **broche kabyle en argent** (émaux + pampilles). Babouches jaunes. Dent en or, grain de beauté, rides de rire, tatouage de menton. |
+| Objets | Verre de thé à la menthe (main droite) · **boîte bleue d'archives** (main gauche). |
+| Mouvement | Se balance doucement, main dans le dos. |
+| Phrases | **« J'étais là, wlidi. »** · **« Skout wlidi ! »** · *safi*, *khlass*, *ya rebbi* |
+| Gags | La boîte (archives, pas biscuits) · elle est sur toutes les photos d'époque · le thé tremble quand on ment · **dans ses flashbacks elle est déjà vieille.** |
+| Signature | Referme la boîte d'un coup sec = tampon du verdict. |
 
-### 2. KIWI — le naïf (la victime)
+### 2. MOH — le fils (le naïf, cœur fondant)
 | | |
 |---|---|
-| Rôle | Porte-parole du public. Croit tout ce qu'il lit. Tombe dans chaque piège, pose toutes les questions que le spectateur se pose. |
-| Apparence | ~22 ans, dégingandé, bob vert pomme duveteux (d'où « Kiwi » — son vrai prénom n'est jamais dit). Doudoune sans manches orange sur hoodie blanc. **Téléphone toujours en main, écran fissuré en étoile.** Taches de rousseur, sourire trop grand. |
-| Voix | Aiguë, rapide, enthousiaste, phrases qui se chevauchent. |
-| Tic | Lit les titres à voix haute en faisant les guillemets avec deux doigts. |
-| Phrase d'ouverture | **« Attends attends attends… t'as vu ça ?! »** (téléphone collé sous le nez de Kaïs) |
-| Gag récurrent | **« J'ai déjà partagé dans le groupe Famille. »** — chaque fake finit dans le groupe WhatsApp familial. |
-| Pouvoir | Aucun. Attire les ennuis comme un aimant. |
+| Rôle | Porte-parole du public. Croit tout ce qui arrive dans le **groupe WhatsApp Famille** (c'est lui qui partage). Fils à maman : dès qu'elle parle, il redevient un gamin. |
+| Silhouette | ~52 ans, grand, **ventre en tonneau**, petite tête chauve. |
+| Apparence | Couronne de cheveux, **grosse moustache 3D**, mono-sourcil, poches sous les yeux, barbe de 3 jours. Veste de survêt marine à **2 bandes blanches**, débardeur blanc, jogging gris, **claquettes-chaussettes**. |
+| Objet | Télécommande de la télé (il ne la lâche jamais). |
+| Mouvement | Bras croisés sur le ventre, balancement lent. |
+| Phrases | **« Raconte-nous, Mma. »** · « J'ai déjà partagé dans le groupe Famille. » |
 
-### 3. MAMIE TAOUS — la mémoire (la figure divine)
+### 3. MASSI — le neveu (le vérificateur Gen Z)
 | | |
 |---|---|
-| Rôle | Tranche le débat. Mystérieuse, toute-puissante, tendre. Délivre le verdict. |
-| Apparence | ~80 ans, petite, foulard bordeaux à fleurs dorées, gilet en laine vert bouteille, lunettes dorées sur chaînette. **Boîte à biscuits danois bleue toujours sous le bras.** |
-| Voix | Accent kabyle chaleureux, mots du bled : *a mmi* (mon fils), *safi* (c'est bon), *khlass* (fini), *ya rebbi*. |
-| Phrase fétiche | **« J'étais là. »** |
-| Gag récurrent 1 — la boîte | Tout le monde attend des biscuits : la boîte contient **ses archives** (photos d'époque, coupures de presse, tickets). Le jour où il y a vraiment des biscuits, c'est un événement. |
-| Gag récurrent 2 — elle était partout | Sur chaque photo d'archive, on la retrouve dans un coin (au fond d'un meeting de 1958, au premier rang d'un concert de 1971…). Jamais expliqué. |
-| Gag récurrent 3 — le thé détecteur | Quand quelqu'un ment chez elle, le verre de thé tremble et tinte tout seul. |
-| Signature | Referme la boîte d'un coup sec = **tampon du verdict**. |
-| Pouvoir | Sait tout, a tout vu, personne ne lui ment. |
+| Rôle | Mène l'enquête depuis son téléphone. Insolent mais tendre. Interrompt la Nanna, la taquine. |
+| Silhouette | ~17 ans, maigre, longues jambes, **grosse touffe de boucles**. |
+| Apparence | Hoodie oversize vert citron (doodle smiley + « ? »), cordons roses, casque blanc/rose autour du cou, cargo noir, **sneakers chunky** semelle violette. Grands yeux, appareil dentaire, fossette. |
+| Objet | **Téléphone fissuré** couvert de stickers. |
+| Mouvement | Sautille, ne tient pas en place. |
+| Phrases | **« Mais Khalti, c'était y'a 100 ans ! »** · **« Source ? »** · « Wow, t'étais aussi vieille même dans le passé ?! » |
+
+> Transcriptions à valider : *wlidi* (mon fils), *Khalti* (ma tante), *Mma* (maman), *Skout* (tais-toi), *Nanna* (grand-mère, kabyle).
+
+### Scène-signature : « J'étais là » → flashback
+| # | Image | Texte |
+|---|---|---|
+| 1 | Plan serré Nanna, verre de thé, regard malicieux | NANNA : « J'étais là, wlidi. » |
+| 2 | Massi lève les yeux du téléphone, sourcil sceptique | MASSI : « Mais Khalti, c'était y'a **[N]** ans ! » (N calculé depuis la date de la citation) |
+| 3 | Moh pose la télécommande, yeux brillants | MOH : « Raconte-nous, Mma. » |
+| 4 | Zoom dans les lunettes de la Nanna → **transition rêve** (flou, vignette sépia, grain, bord nuageux, vibrato sonore) | Étiquette permanente **« RECONSTITUTION »** |
+| 5 | L'époque reconstituée (sépia), la Nanna **toujours aussi vieille** au milieu de l'action | — |
+| 6 | Arrêt sur image, retour bref au salon | MASSI : « Wow, t'étais aussi vieille même dans le passé ?! » |
+| 7 | Nanna, lunettes qui glissent | NANNA : « Skout wlidi. Tu me dis si ce que j'ai imaginé te plaît. » |
+| 8 | Retour dans le flashback, l'histoire reprend | — |
+
+Règle : la reconstitution ne met **aucune phrase inventée** dans la bouche d'une personne réelle ; les vrais mots s'affichent en texte sourcé.
 
 ### Décor principal
-L'appartement de Mamie Taous à **Marseille** : salon, banquettes, table basse avec plateau à thé, **vue sur Notre-Dame-de-la-Garde** par la fenêtre (repère visuel fixe, comme Fourvière dans les références). Décors secondaires selon l'épisode : plateau de débat, amphi, rue, rédaction.
+L'appartement de Nanna Ouardia à **Marseille** : salon, banquettes, table basse avec plateau à thé, **vue sur Notre-Dame-de-la-Garde** par la fenêtre (repère visuel fixe, comme Fourvière dans les références). Décors secondaires selon l'épisode : plateau de débat, amphi, rue, rédaction.
 
 ### Mécanique d'un épisode (65–80 s)
 | Temps | Bloc | Qui |
@@ -54,12 +69,12 @@ L'appartement de Mamie Taous à **Marseille** : salon, banquettes, table basse a
 | 0–3 s | **Accroche** : la phrase qui circule (extrait/texte) | — |
 | 3–8 s | **Revue de presse** : la phrase partout, surlignée | — (moteur code) |
 | 8–12 s | **Bascule enquête** + titre « IL A VRAIMENT DIT ÇA ? » | — (moteur code) |
-| 12–15 s | « Attends attends attends… t'as vu ça ?! » | Kiwi → Kaïs |
-| 15–30 s | « Source ? » — Kiwi s'enfonce, partage dans le groupe Famille | Kiwi, Kaïs |
-| 30–50 s | Plongée dans le contexte réel (flashback rejoué, personnages historiques stylisés) | Kaïs + invités |
-| 50–62 s | Mamie Taous : « J'étais là. » — la boîte, la photo, la preuve | Mamie |
-| 62–70 s | **Tampon du verdict** + source à l'écran | Mamie (boîte qui claque) |
-| 70–75 s | Chute comique (souvent groupe Famille) + « Vérifié. » | Kiwi, Kaïs |
+| 12–15 s | « Attends attends attends… t'as vu ça ?! » | Moh → Massi |
+| 15–30 s | « Source ? » — Moh s'enfonce, partage dans le groupe Famille | Moh, Massi |
+| 30–36 s | « J'étais là, wlidi » / « Mais Khalti… » / « Raconte-nous, Mma » | Nanna, Massi, Moh |
+| 36–62 s | Flashback rêve dans la tête de la Nanna (RECONSTITUTION) + interruption « t'étais aussi vieille ?! » | Nanna (+ interruptions) |
+| 62–70 s | **Tampon du verdict** + source à l'écran | Nanna (boîte qui claque) |
+| 70–75 s | Chute comique (souvent groupe Famille) + « Skout wlidi. » | Moh, Massi |
 
 ### Règles de fond (non négociables)
 1. Toute affirmation factuelle a une source primaire notée dans la fiche épisode.
@@ -69,10 +84,3 @@ L'appartement de Mamie Taous à **Marseille** : salon, banquettes, table basse a
 5. Mention « contenu généré par IA » activée sur TikTok.
 
 ---
-
-## Trio alternatif (si le premier ne te parle pas)
-- **NOUR** (sage, archiviste en blouse de bibliothécaire, phrase : « Page ? »)
-- **BOBBY** (naïf, livreur à vélo, lit tout sur les écrans de pub dans la rue)
-- **TATA FERRA** (figure divine, couturière : recoud les citations déchirées — littéralement — avec son fil doré)
-
-Recommandation : trio principal (Kaïs / Kiwi / Mamie Taous). Le stylo rouge, le téléphone fissuré et la boîte à biscuits sont trois objets-signatures lisibles en une image, ce qui est ce qui rend un personnage mémorable en scroll.

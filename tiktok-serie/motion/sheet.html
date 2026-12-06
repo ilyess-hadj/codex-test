@@ -1,0 +1,15 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>IL A VRAIMENT DIT ÇA ? — casting</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}#stage{position:relative;width:1080px;height:1920px}#stage canvas{position:absolute;left:0;top:0}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head><body><div id="stage"><canvas id="ov" width="1080" height="1920" style="z-index:2"></canvas></div>
+<script type="module">
+const F = 'node_modules/@fontsource/';
+const fonts = [
+ ['Poppins', F+'poppins/files/poppins-latin-800-normal.woff2', {weight:'800'}],
+ ['Anton', F+'anton/files/anton-latin-400-normal.woff2', {}],
+];
+await Promise.all(fonts.map(async ([fam, url, d]) => { const f = new FontFace(fam, `url(${url})`, d); await f.load(); document.fonts.add(f); }));
+await document.fonts.ready;
+await import('./src/sheet.js');
+</script></body></html>

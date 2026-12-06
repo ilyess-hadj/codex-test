@@ -20,7 +20,7 @@ Storyboard et options : `STORYBOARD.md`. Les impacts de la musique tombent sur 0
 | `src/pages.js` | Textures procédurales : journaux, surligneur, cercle rouge, fiche verdict, tampon |
 | `src/overlay.js` | Typographie écran animée lettre par lettre |
 | `events.json` | Toutes les dates clés (image ET son lisent ce fichier) |
-| `src/blocky.js` | Fabrique des personnages (Kaïs, Kiwi, Mamie Taous) : géométrie, visages, accessoires, poses |
+| `src/blocky.js` | Fabrique des personnages (Massi, Moh, Nanna Ouardia) : géométrie, visages, accessoires, poses |
 | `src/street.js` | Décor rue de Marseille + Notre-Dame-de-la-Garde |
 | `src/chars.js` + `chars-events.json` | Scène prototype du trio (plans, répliques minutées, sous-titres) |
 | `chars_mix.py` | Son du prototype (lit `chars-events.json`) |
@@ -48,3 +48,8 @@ Prochaine étape prévue : sortir tout le texte dans un `episode.json` pour qu'u
 
 ## Règles intégrées
 Journaux = noms inventés (aucun logo réel). Source réelle affichée sur la fiche verdict et à mettre en description.
+
+## Cast v2 (fiche personnages)
+- `src/cast.js` : Nanna Ouardia, Moh, Massi — silhouette propre à chacun, nez 3D, accessoires 3D, idle de personnalité (`makeCast()`, `pose(ch, t, overrides)`).
+- `sheet.html` + `src/sheet.js` : fiche casting (frame 0 = lineup, 1 = expressions, 2 = dos).
+  `PAGE=sheet.html EVENTS=sheet-events.json node render.js <out> 0 2`
