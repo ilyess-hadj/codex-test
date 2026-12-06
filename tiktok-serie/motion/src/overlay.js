@@ -75,8 +75,8 @@ export function drawOverlay(ctx, t, W, H, EV) {
     const L2 = layout(ctx, 'PARTOUT.', f2, W / 2, 6);
     const st1 = { font: f1, fill: '#fff6e3', shadow: 'rgba(0,0,0,0.6)', sh: 12, stroke: 'rgba(20,12,6,0.9)', strokeW: 10 };
     const st2 = { font: f2, fill: '#ffe228', shadow: 'rgba(0,0,0,0.6)', sh: 14, stroke: 'rgba(20,12,6,0.95)', strokeW: 12 };
-    L1.forEach((L, i) => glyph(ctx, L.ch, slamState(L, i, t, EV.partout[0], EV.partoutOut, 1170), st1, slamState(L, i, t - dt, EV.partout[0], EV.partoutOut, 1170)));
-    L2.forEach((L, i) => glyph(ctx, L.ch, slamState(L, i, t, EV.partout[1], EV.partoutOut + 0.08, 1400, 0.03), st2, slamState(L, i, t - dt, EV.partout[1], EV.partoutOut + 0.08, 1400, 0.03)));
+    L1.forEach((L, i) => glyph(ctx, L.ch, slamState(L, i, t, EV.partout[0], EV.partoutOut, 560), st1, slamState(L, i, t - dt, EV.partout[0], EV.partoutOut, 560)));
+    L2.forEach((L, i) => glyph(ctx, L.ch, slamState(L, i, t, EV.partout[1], EV.partoutOut + 0.08, 790, 0.03), st2, slamState(L, i, t - dt, EV.partout[1], EV.partoutOut + 0.08, 790, 0.03)));
   }
 
   // ---------- S3: SAUF QUE… ----------

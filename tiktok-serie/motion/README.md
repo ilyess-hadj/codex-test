@@ -8,6 +8,8 @@ Blocs réutilisables codés (Three.js + Canvas, rendu image par image, détermin
 5. **Interstitiel** — « … 60 SECONDES PLUS TARD ».
 6. **Verdict** — fiche d'archive, phrase virale barrée, vraie phrase, tampon (DÉFORMÉ), source.
 
+7. **Personnages (prototype, `chars.html`)** — le trio en blocs arrondis codés (Three.js) dans une rue-jouet de Marseille avec Notre-Dame-de-la-Garde : visages dessinés en canvas (yeux, sourcils, bouche synchronisée sur les mots), course / parole / gestes procéduraux, sous-titres mot par mot, étiquettes de nom, onomatopées.
+
 Storyboard et options : `STORYBOARD.md`. Les impacts de la musique tombent sur 0 / 2 / 6 / 10 / 12 / 14 / 18 s (`musicOffset` = 0.2 s) : les coupes et les gros événements sont posés dessus. Timeline image + son partagée : `events.json`.
 
 ## Fichiers
@@ -18,6 +20,10 @@ Storyboard et options : `STORYBOARD.md`. Les impacts de la musique tombent sur 0
 | `src/pages.js` | Textures procédurales : journaux, surligneur, cercle rouge, fiche verdict, tampon |
 | `src/overlay.js` | Typographie écran animée lettre par lettre |
 | `events.json` | Toutes les dates clés (image ET son lisent ce fichier) |
+| `src/blocky.js` | Fabrique des personnages (Kaïs, Kiwi, Mamie Taous) : géométrie, visages, accessoires, poses |
+| `src/street.js` | Décor rue de Marseille + Notre-Dame-de-la-Garde |
+| `src/chars.js` + `chars-events.json` | Scène prototype du trio (plans, répliques minutées, sous-titres) |
+| `chars_mix.py` | Son du prototype (lit `chars-events.json`) |
 | `render.js` | Rend les PNG via Chromium headless : `node render.js <dossier> [de] [à] [pas]` |
 | `mix.py` | Mix réel : musique générée + bruitages de bibliothèque (Epidemic Sound, vidIQ) posés sur `events.json` → `mix.wav` (fichiers dans `assets/`, voir `assets/SOURCES.md`) |
 | `audio.py` | Repli 100 % synthétisé si `assets/` est vide |
@@ -28,6 +34,8 @@ Storyboard et options : `STORYBOARD.md`. Les impacts de la musique tombent sur 0
 npm install            # three + polices
 pip install numpy scipy
 ./build.sh out.mp4     # ~60–80 min de rendu logiciel sur 4 cœurs (SwiftShader) ; bien plus rapide avec un vrai GPU
+# prototype personnages (~5 min) :
+PAGE=chars.html EVENTS=chars-events.json node render.js frames_chars
 ```
 
 ## Adapter à un nouvel épisode (état actuel)

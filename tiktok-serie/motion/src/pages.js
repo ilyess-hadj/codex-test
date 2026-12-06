@@ -209,6 +209,8 @@ export function drawMainPage(W, H) {
   ctx.textAlign = 'right';
   ctx.fillText('— Albert Camus', W - 56 * s, y + 30 * s);
   ctx.textAlign = 'left';
+  const aw = ctx.measureText('— Albert Camus').width;
+  res.rects.attrib = [{ x: W - 56 * s - aw, y: y + 30 * s - 34 * s * 0.8, w: aw, h: 34 * s }];
   y += 58 * s;
   ctx.fillRect(56 * s, y, W - 112 * s, 2 * s);
   // photo + body
@@ -232,8 +234,9 @@ const OTHER = [
 ];
 export const OTHER_COUNT = OTHER.length;
 
-export function drawOtherPage(i, W, H) {
-  const spec = OTHER[i];
+export function drawOtherPage(i, W, H) { return drawNews(OTHER[i], i, W, H); }
+
+function drawNews(spec, i, W, H) {
   const c = document.createElement('canvas');
   c.width = W; c.height = H;
   const ctx = c.getContext('2d');
@@ -268,6 +271,133 @@ export function drawOtherPage(i, W, H) {
     halftone(ctx, 530 * s, r.bottom + 30 * s, W - 586 * s, 380 * s, spec.seed, s);
     bodyColumns(ctx, 530 * s, r.bottom + 440 * s, W - 586 * s, H - r.bottom - 500 * s, 1, spec.seed + 7, s);
   }
+  return { canvas: c, rects };
+}
+
+// ---------- montage pages: the same sentence everywhere, in every format ----------
+const MONTAGE = [
+  { kind: 'news', name: 'LA VIGIE DU SUD', layout: 'head', seed: 31 },
+  { kind: 'mag', seed: 32 },
+  { kind: 'news', name: "LE TRAIT D'UNION", layout: 'col', seed: 33 },
+  { kind: 'cal', seed: 34 },
+  { kind: 'exam', seed: 35 },
+  { kind: 'news', name: 'LE PHARE', layout: 'pull', seed: 36 },
+  { kind: 'web', seed: 37 },
+  { kind: 'poster', seed: 38 },
+  { kind: 'news', name: 'LE COURRIER DES COLLINES', layout: 'head', seed: 39 },
+  { kind: 'mag', seed: 40, alt: true },
+];
+export const MONTAGE_COUNT = MONTAGE.length;
+
+function lines(ctx, x, y, w, h, gap, color, lw) {
+  ctx.strokeStyle = color; ctx.lineWidth = lw;
+  for (let yy = y; yy < y + h; yy += gap) { ctx.beginPath(); ctx.moveTo(x, yy); ctx.lineTo(x + w, yy); ctx.stroke(); }
+}
+function greyText(ctx, x, y, w, h, s, seed, color = 'rgba(40,36,30,0.55)') {
+  const r = rng(seed);
+  ctx.fillStyle = color;
+  for (let yy = y; yy < y + h; yy += 26 * s) {
+    let xx = x;
+    const end = x + w * (r() < 0.15 ? 0.6 : 1);
+    while (xx < end) { const ww = (18 + r() * 70) * s; ctx.fillRect(xx, yy, Math.min(ww, end - xx), 9 * s); xx += ww + 9 * s; }
+  }
+}
+
+export function drawMontagePage(i, W, H) {
+  const spec = MONTAGE[i];
+  if (spec.kind === 'news') return drawNews(spec, i, W, H);
+  const c = document.createElement('canvas');
+  c.width = W; c.height = H;
+  const ctx = c.getContext('2d');
+  const s = W / 1024;
+  const r = rng(spec.seed);
+  let rects;
+  if (spec.kind === 'mag') {
+    paperBase(ctx, W, H, spec.seed, -0.1);
+    ctx.fillStyle = spec.alt ? '#123a5c' : '#b3121b';
+    ctx.fillRect(0, 0, W, 150 * s);
+    ctx.fillStyle = '#fff';
+    ctx.font = `400 ${104 * s}px Anton`;
+    ctx.fillText(spec.alt ? 'CONTREPOINT' : 'REGARDS', 56 * s, 122 * s);
+    ctx.font = `700 ${22 * s}px "Old Standard TT"`;
+    ctx.textAlign = 'right';
+    ctx.fillText(spec.alt ? 'DOSSIER · LES MOTS DU DÉBAT' : 'IDÉES · PHILOSOPHIE · SOCIÉTÉ', W - 56 * s, 80 * s);
+    ctx.textAlign = 'left';
+    halftone(ctx, 56 * s, 200 * s, W - 112 * s, 420 * s, spec.seed, s);
+    ctx.fillStyle = spec.alt ? '#123a5c' : '#b3121b';
+    ctx.font = `900 ${260 * s}px "Playfair Display"`;
+    ctx.fillText('“', 40 * s, 900 * s);
+    ctx.fillStyle = INK;
+    const fs = 76 * s;
+    ctx.font = `italic 700 ${fs}px "Playfair Display"`;
+    const q = flowWords(ctx, QUOTE_WORDS(false), 150 * s, 700 * s, W - 220 * s, fs * 1.1, fs);
+    rects = q.rects;
+    greyText(ctx, 56 * s, q.bottom + 50 * s, W - 112 * s, H - q.bottom - 110 * s, s, spec.seed);
+  } else if (spec.kind === 'cal') {
+    ctx.fillStyle = '#f6f2ea'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#c4161c'; ctx.fillRect(0, 0, W, 420 * s);
+    ctx.fillStyle = '#2a2420';
+    for (let k = 0; k < 9; k++) { ctx.beginPath(); ctx.arc((112 + k * 100) * s, 40 * s, 16 * s, 0, Math.PI * 2); ctx.fill(); }
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center';
+    ctx.font = `400 ${250 * s}px Anton`; ctx.fillText('14', W / 2, 330 * s);
+    ctx.font = `400 ${58 * s}px Anton`; ctx.fillText('MARDI', W / 2, 395 * s);
+    ctx.fillStyle = '#c4161c';
+    ctx.font = `400 ${40 * s}px "Special Elite"`; ctx.fillText('CITATION DU JOUR', W / 2, 520 * s);
+    ctx.textAlign = 'left';
+    ctx.fillStyle = INK;
+    const fs = 84 * s;
+    ctx.font = `italic 700 ${fs}px "Playfair Display"`;
+    const q = flowWords(ctx, QUOTE_WORDS(false), 80 * s, 590 * s, W - 160 * s, fs * 1.12, fs, 'center');
+    rects = q.rects;
+    ctx.font = `italic 400 ${40 * s}px "Playfair Display"`; ctx.textAlign = 'center';
+    ctx.fillText('— Albert Camus', W / 2, q.bottom + 70 * s); ctx.textAlign = 'left';
+  } else if (spec.kind === 'exam') {
+    ctx.fillStyle = '#fbfbf7'; ctx.fillRect(0, 0, W, H);
+    lines(ctx, 0, 160 * s, W, H, 44 * s, 'rgba(70,110,200,0.35)', 2 * s);
+    ctx.strokeStyle = 'rgba(220,40,40,0.6)'; ctx.lineWidth = 3 * s;
+    ctx.beginPath(); ctx.moveTo(130 * s, 0); ctx.lineTo(130 * s, H); ctx.stroke();
+    ctx.fillStyle = '#1d2a55';
+    ctx.font = `400 ${36 * s}px "Special Elite"`;
+    ctx.fillText('PHILOSOPHIE — ÉPREUVE ÉCRITE', 160 * s, 110 * s);
+    ctx.fillText('Sujet n° 2 :', 160 * s, 290 * s);
+    const fs = 62 * s;
+    ctx.font = `400 ${fs}px "Special Elite"`;
+    const q = flowWords(ctx, QUOTE_WORDS(false), 160 * s, 330 * s, W - 220 * s, 88 * s, fs);
+    rects = q.rects;
+    ctx.font = `400 ${46 * s}px "Special Elite"`;
+    ctx.fillText('Expliquez et discutez.', 160 * s, q.bottom + 80 * s);
+    ctx.fillText('(4 heures)', 160 * s, q.bottom + 168 * s);
+  } else if (spec.kind === 'web') {
+    ctx.fillStyle = '#ffffff'; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = '#e7e7ea'; ctx.fillRect(0, 0, W, 90 * s);
+    ['#ff5f57', '#febc2e', '#28c840'].forEach((col, k) => { ctx.fillStyle = col; ctx.beginPath(); ctx.arc((50 + k * 40) * s, 45 * s, 13 * s, 0, Math.PI * 2); ctx.fill(); });
+    ctx.fillStyle = '#fff'; ctx.fillRect(200 * s, 22 * s, W - 260 * s, 46 * s);
+    ctx.fillStyle = '#9a9aa3'; ctx.fillRect(225 * s, 40 * s, 300 * s, 10 * s);
+    ctx.fillStyle = '#d0021b'; ctx.fillRect(56 * s, 150 * s, 190 * s, 50 * s);
+    ctx.fillStyle = '#fff'; ctx.font = `800 ${30 * s}px Inter, Arial, sans-serif`; ctx.fillText('SOCIÉTÉ', 74 * s, 186 * s);
+    ctx.fillStyle = '#111';
+    const fs = 70 * s;
+    ctx.font = `800 ${fs}px Inter, Arial, sans-serif`;
+    const words = [...QUOTE_WORDS(false), { t: ':' }, { t: 'la' }, { t: 'phrase' }, { t: 'qui' }, { t: 'fait' }, { t: 'le' }, { t: 'tour' }, { t: 'des' }, { t: 'réseaux' }];
+    const q = flowWords(ctx, words, 56 * s, 240 * s, W - 112 * s, fs * 1.15, fs);
+    rects = q.rects;
+    ctx.fillStyle = '#6b6b73'; ctx.font = `500 ${28 * s}px Inter, Arial, sans-serif`;
+    ctx.fillText('Publié il y a 2 h  ·  4 min de lecture', 56 * s, q.bottom + 40 * s);
+    halftone(ctx, 56 * s, q.bottom + 80 * s, W - 112 * s, 400 * s, spec.seed, s);
+    greyText(ctx, 56 * s, q.bottom + 520 * s, W - 112 * s, H - q.bottom - 560 * s, s, spec.seed, 'rgba(30,30,40,0.45)');
+  } else {
+    // poster
+    paperBase(ctx, W, H, spec.seed, 0.05);
+    ctx.strokeStyle = INK; ctx.lineWidth = 10 * s; ctx.strokeRect(50 * s, 50 * s, W - 100 * s, H - 100 * s);
+    ctx.fillStyle = INK;
+    const fs = 150 * s;
+    ctx.font = `400 ${fs}px Anton`;
+    const q = flowWords(ctx, QUOTE_WORDS(true), 100 * s, 260 * s, W - 200 * s, fs * 1.02, fs, 'center');
+    rects = q.rects;
+    ctx.font = `400 ${44 * s}px "Special Elite"`; ctx.textAlign = 'center';
+    ctx.fillText('— ALBERT CAMUS —', W / 2, q.bottom + 90 * s); ctx.textAlign = 'left';
+  }
+  void r;
   return { canvas: c, rects };
 }
 

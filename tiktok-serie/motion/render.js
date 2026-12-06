@@ -11,14 +11,14 @@ const server = http.createServer((q, r) => {
   const port = server.address().port;
   const out = process.argv[2] || 'frames';
   fs.mkdirSync(out, { recursive: true });
-  const ev = JSON.parse(fs.readFileSync(path.join(root, 'events.json')));
+  const ev = JSON.parse(fs.readFileSync(path.join(root, process.env.EVENTS || 'events.json')));
   const total = Math.round(ev.end * ev.fps);
   const from = +(process.argv[3] ?? 0), to = +(process.argv[4] ?? total - 1), step = +(process.argv[5] ?? 1);
   const b = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
   p.on('console', (m) => { if (m.type() === 'error') console.error('PAGE:', m.text()); });
   p.on('pageerror', (e) => console.error('PAGEERR:', e.message));
-  await p.goto(`http://localhost:${port}/index.html`);
+  await p.goto(`http://localhost:${port}/${process.env.PAGE || 'index.html'}`);
   await p.waitForFunction('window.READY === true', null, { timeout: 120000 });
   const t0 = Date.now();
   for (let i = from; i <= to; i += step) {

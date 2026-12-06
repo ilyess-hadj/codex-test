@@ -97,14 +97,22 @@ place('whoosh-long-low-01.wav', 2.35, -7, align='peak')
 
 # ---------------- press review 3 → 6.6 s ----------------
 slaps = [('slap_hard.wav', 0.03), ('paper_slap_med.wav', 2.64), ('slap_hard.wav', 5.52), ('paper_slap_med.wav', 0.03), ('slap_hard.wav', 8.33), ('paper_slap_med.wav', 5.19)]
-hl_src = [2.01, 3.0, 4.41, 5.77, 7.5, 9.67]  # stroke onsets inside highlighter.wav
+hl_src = [0.97, 2.01, 3.0, 4.41, 5.77, 7.5, 9.67, 12.0, 14.2, 18.05]  # stroke onsets inside highlighter.wav
+# pages raining onto the desk during the crash zoom: soft, overlapping
 for i, tl in enumerate(EV['pages']):
-    f, s = slaps[i % len(slaps)]
+    f, s0 = slaps[i % len(slaps)]
     pan = (-0.5, 0.5, -0.3, 0.4, -0.1, 0.2)[i]
-    place('whoosh-short-low-01.wav', tl - 0.05, -13, align='peak', pan=pan)
-    place(f, tl, 1 - (i % 2), src=s, dur=0.8, pan=pan * 0.6)
-    place('boom-wood-thud-01.wav', tl, -12, pan=pan * 0.4)
-    place('highlighter.wav', tl + 0.2, 7, src=hl_src[i], dur=0.32, fo=0.06, pan=pan * 0.6)
+    place(f, tl, -9 - (i % 2) * 2, src=s0, dur=0.6, pan=pan)
+# montage: one page per cut — slap on the cut, highlighter stroke right after
+mc = EV['montage'] + [EV['montageEnd']]
+for i in range(len(EV['montage'])):
+    a0, d = mc[i], mc[i + 1] - mc[i]
+    f, s0 = slaps[i % len(slaps)]
+    pan = ((i * 37) % 9 - 4) / 8
+    place(f, a0, -1 if d >= 0.25 else -4, src=s0, dur=min(0.5, d + 0.2), pan=pan * 0.5)
+    place('boom-wood-thud-01.wav', a0, -10 if d >= 0.25 else -14)
+    place('highlighter.wav', a0 + 0.03, 7 if d >= 0.25 else 4, src=hl_src[i] - 0.02, dur=min(0.32, d * 0.85), fo=0.04, pan=pan * 0.4)
+place('boom-dramatic-reveal-01.wav', EV['montageEnd'], -6, align='peak')
 place('boom-punch-01.wav', EV['partout'][0], -4)
 place('boom-wood-thud-01.wav', EV['partout'][1], -2)
 place('boom-punch-01.wav', EV['partout'][1], -6)

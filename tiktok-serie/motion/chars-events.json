@@ -1,0 +1,29 @@
+{
+ "fps": 60,
+ "end": 9.0,
+ "shots": [0.0, 2.6, 4.6, 7.0],
+ "kiwiStop": 1.0,
+ "penGrab": [2.95, 3.3],
+ "lidOpen": [4.95, 5.2],
+ "lidClose": 6.45,
+ "facepalm": 8.35,
+ "words": [
+  {"who": "kiwi", "w": "Attends", "t": 1.02, "d": 0.24},
+  {"who": "kiwi", "w": "attends", "t": 1.28, "d": 0.22},
+  {"who": "kiwi", "w": "attends…", "t": 1.52, "d": 0.32},
+  {"who": "kiwi", "w": "t'as", "t": 1.95, "d": 0.14},
+  {"who": "kiwi", "w": "vu", "t": 2.1, "d": 0.12},
+  {"who": "kiwi", "w": "ça ?!", "t": 2.24, "d": 0.3, "hl": true},
+  {"who": "kais", "w": "Source", "t": 3.5, "d": 0.34},
+  {"who": "kais", "w": "?", "t": 3.86, "d": 0.2, "hl": "red"},
+  {"who": "taous", "w": "J'étais", "t": 5.45, "d": 0.34},
+  {"who": "taous", "w": "là.", "t": 5.84, "d": 0.4, "hl": true},
+  {"who": "kiwi", "w": "J'ai", "t": 7.3, "d": 0.13},
+  {"who": "kiwi", "w": "déjà", "t": 7.45, "d": 0.18},
+  {"who": "kiwi", "w": "partagé", "t": 7.65, "d": 0.26},
+  {"who": "kiwi", "w": "dans", "t": 7.94, "d": 0.12},
+  {"who": "kiwi", "w": "le", "t": 8.07, "d": 0.08},
+  {"who": "kiwi", "w": "groupe", "t": 8.16, "d": 0.2},
+  {"who": "kiwi", "w": "Famille.", "t": 8.38, "d": 0.4, "hl": true}
+ ]
+}

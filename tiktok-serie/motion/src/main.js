@@ -1,7 +1,7 @@
 import * as THREE from '../node_modules/three/build/three.module.js';
 import {
   drawMainPage, drawOtherPage, OTHER_COUNT, drawHighlight, unionRect, drawCircle, circlePoint,
-  drawCard, drawFolder, drawDesk, STAMP_POS, rng,
+  drawCard, drawFolder, drawDesk, STAMP_POS, rng, drawMontagePage, MONTAGE_COUNT,
 } from './pages.js';
 import { drawOverlay } from './overlay.js';
 
@@ -124,8 +124,8 @@ const texOf = (canvas) => {
 // desk
 const deskTex = texOf(drawDesk(2048, 2048));
 deskTex.wrapS = deskTex.wrapT = THREE.RepeatWrapping;
-deskTex.repeat.set(3, 3);
-const desk = new THREE.Mesh(new THREE.PlaneGeometry(900, 900).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: deskTex, roughness: 0.55, metalness: 0 }));
+deskTex.repeat.set(4.67, 4.67);
+const desk = new THREE.Mesh(new THREE.PlaneGeometry(1400, 1400).rotateX(-Math.PI / 2), new THREE.MeshStandardMaterial({ map: deskTex, roughness: 0.55, metalness: 0 }));
 desk.position.x = 150;
 desk.receiveShadow = true;
 scene.add(desk);
@@ -168,6 +168,7 @@ const tgt = px2w(T1.x + T1.w / 2, T1.y + T1.h / 2);
 const tgt2 = px2w(T2.x + T2.w / 2, T2.y + T2.h / 2);
 const lhw = (tgt2.z - tgt.z) / 3; // headline line height in world units
 const wordAt = (k) => { const u = unionRect(main.rects[k]); const c = px2w(u.x + u.w / 2, u.y + u.h / 2); c.y = 0.3; c.w = (u.w / MAIN_W) * PW; return c; };
+const ATT = wordAt('attrib'); const ATT_L = px2w(unionRect(main.rects.attrib).x, unionRect(main.rects.attrib).y); const ATT_R = px2w(unionRect(main.rects.attrib).x + unionRect(main.rects.attrib).w, unionRect(main.rects.attrib).y);
 const W_QUO = wordAt('quo'), W_MAL = wordAt('mal'), W_NOM = wordAt('nommer'), W_L3 = wordAt('l3'), W_L4 = wordAt('l4'), W_END = wordAt('quoEnd');
 
 // other pages
@@ -187,6 +188,67 @@ for (let i = 0; i < OTHER_COUNT; i++) {
   others.push({ ...d, comp, tex, mesh, final: FINAL[i], t: LAND[i], drift: [(r() - 0.5) * 30, (r() - 0.5) * 24], spin: (r() - 0.5) * 2.4, lastP: -1 });
   scene.add(mesh);
 }
+
+// ---------------- montage set (x < -250): ten more pages, same sentence, every format ----------------
+const montage = [];
+for (let i = 0; i < MONTAGE_COUNT; i++) {
+  const d = drawMontagePage(i, OW, OH);
+  const comp = document.createElement('canvas');
+  comp.width = OW; comp.height = OH;
+  comp.getContext('2d').drawImage(d.canvas, 0, 0);
+  const tex = texOf(comp);
+  const mesh = makeSheet(tex);
+  const r = rng(300 + i);
+  const yaw = (r() - 0.5) * 0.3;
+  mesh.position.set(-260 - (i % 5) * 58, 0.3, Math.floor(i / 5) * 78 - 39);
+  mesh.rotation.set(0, yaw, 0);
+  scene.add(mesh);
+  bendSheet(mesh, 0.35, 0, 0);
+  // target centre in world space (page is yawed)
+  const R = unionRect(d.rects.target);
+  const lx = -PW / 2 + ((R.x + R.w / 2) / OW) * PW, lz = -PH / 2 + ((R.y + R.h / 2) / OH) * PH;
+  const c = Math.cos(yaw), sn = Math.sin(yaw);
+  const world = V0(mesh.position.x + lx * c + lz * sn, 0.3, mesh.position.z - lx * sn + lz * c);
+  montage.push({ ...d, comp, tex, mesh, yaw, world, tw: (R.w / OW) * PW, lastP: -1 });
+}
+function V0(x, y, z) { return new THREE.Vector3(x, y, z); }
+const MCUTS = EV.montage, MEND = EV.montageEnd;
+const montageCut = (t) => { for (let k = MCUTS.length - 1; k >= 0; k--) if (t >= MCUTS[k]) return k; return -1; };
+function updateMontage(t) {
+  const k = (t >= MCUTS[0] && t < MEND) ? montageCut(t) : -1;
+  montage.forEach((m, i) => {
+    const a = MCUTS[i], b = i + 1 < MCUTS.length ? MCUTS[i + 1] : MEND;
+    const hp = smooth(prog(t, a + 0.03, a + Math.min(0.24, (b - a) * 0.7)));
+    if (hp !== m.lastP) {
+      m.lastP = hp;
+      const ctx = m.comp.getContext('2d');
+      ctx.drawImage(m.canvas, 0, 0);
+      drawHighlight(ctx, m.rects.target, hp, 50 + i, 1);
+      m.tex.needsUpdate = true;
+    }
+  });
+  return k;
+}
+// per-cut framing: distance factor, elevation, azimuth, roll, push-in
+const MSHOT = [
+  [1.15, 1.05, -0.25, 0.12, 0.22], [1.0, 0.8, 0.35, -0.18, 0.2], [0.95, 1.35, 0.0, 0.42, 0.28], [1.1, 0.9, -0.4, 0.08, 0.2], [0.9, 0.62, 0.3, -0.24, 0.15],
+  [1.0, 1.2, 0.2, -0.34, 0.3], [1.0, 1.0, -0.2, 0.2, 0.3], [1.2, 1.45, 0.0, 0.0, 0.35], [0.9, 0.85, 0.4, 0.15, 0.3], [0.85, 1.2, -0.3, -0.3, 0.4],
+];
+function montageCam(t) {
+  const k = montageCut(t);
+  const m = montage[k];
+  const a = MCUTS[k], b = k + 1 < MCUTS.length ? MCUTS[k + 1] : MEND;
+  const [df, el, az, roll, push] = MSHOT[k];
+  const u = (b - a) < 0.2 ? prog(t, a, b) : expoOutM(prog(t, a, b));
+  const d = Math.max(16, m.tw * 2.5) * df * (1 + push * 0.6 - push * u);
+  const azw = az - m.yaw;
+  const p = m.world.clone().add(V0(Math.sin(azw) * Math.cos(el) * d, Math.sin(el) * d, Math.cos(azw) * Math.cos(el) * d));
+  const l = m.world.clone();
+  // drift sideways a touch so even the 1/8-note cuts move
+  p.x += (k % 2 ? 1 : -1) * u * 1.5;
+  return { p, l, fov: 46, ap: el < 1.0 ? 30 : 16, roll: roll + (k % 2 ? 1 : -1) * u * 0.05, focus: p.distanceTo(l) };
+}
+function expoOutM(u) { return u >= 1 ? 1 : 1 - Math.pow(2, -8 * u); }
 
 // props: mug + pencil for parallax
 const mug = new THREE.Group();
@@ -283,8 +345,9 @@ const KEYS_A = [
   { t: 3.1, p: V(-1.5, 54, tgt.z + 50), l: V(-1, 0, tgt.z + lhw * 1.1), fov: 50, ap: 14, roll: -0.02 },
   { t: 5.0, p: V(-14, 86, 66), l: V(0, 0, 4), fov: 50, ap: 10, roll: -0.05 },
   { t: 6.7, p: V(-26, 104, 54), l: V(-2, 0, -2), fov: 50, ap: 9, roll: -0.08 },
-  { t: 7.7, p: V(-14, 44, tgt.z + 32), l: V(tgt.x, 0, tgt.z), fov: 48, ap: 22, roll: -0.04 },
-  { t: 8.9, p: V(-4, 22, tgt.z + 17), l: V(tgt.x + 0.5, 0, tgt.z), fov: 46, ap: 34, roll: 0.03 },
+  { t: 7.7, p: V(ATT.x + 4, 34, ATT.z + 24), l: V(ATT.x, 0, ATT.z - 1), fov: 48, ap: 24, roll: -0.04 },
+  { t: 8.85, p: V(ATT.x - 2, 20, ATT.z + 14), l: V(ATT.x - 1, 0, ATT.z - 0.5), fov: 46, ap: 34, roll: 0.03 },
+  { t: 9.35, p: V(-1, 38, tgt.z + 27), l: V(tgt.x, 0, tgt.z + 0.5), fov: 46, ap: 24, roll: 0.03 },
   { t: 10.3, p: V(0, 42, tgt.z + 29), l: V(tgt.x, 0, tgt.z + 0.5), fov: 46, ap: 22, roll: 0.06 },
   { t: 11.6, p: V(1, 30, tgt.z + 14), l: V(0, 0, tgt.z + 3), fov: 48, ap: 60, roll: -0.05, focus: 9 },
   { t: 13.0, p: V(0, 40, tgt.z + 10), l: V(0, 0, tgt.z + 4), fov: 48, ap: 70, roll: -0.1, focus: 8 },
@@ -388,12 +451,13 @@ function hookCam(t) {
 // flash on hook cuts (and the verdict / stamp hits)
 function flashAt(t) {
   let f = 0;
-  for (const [c, amp] of [...HOOK_CUTS, [EV.question, 0.5], [EV.verdict, 0.6], [EV.stamp, 0.7]]) if (t >= c && t < c + 0.25) f += amp * Math.exp(-(t - c) * 26);
+  for (const [c, amp] of [...HOOK_CUTS, ...MCUTS.slice(1).map((m) => [m, 0.22]), [MEND, 0.6], [EV.question, 0.5], [EV.verdict, 0.6], [EV.stamp, 0.7]]) if (t >= c && t < c + 0.25) f += amp * Math.exp(-(t - c) * 26);
   return f;
 }
 
 function cameraAt(t) {
   if (t < HOOK_END) return hookCam(t);
+  if (t >= MCUTS[0] && t < MEND) return montageCam(t);
   const keys = t < 13.0 ? KEYS_A : KEYS_B;
   const p = sampleKeys(keys, t, 'p');
   const l = sampleKeys(keys, t, 'l');
@@ -485,9 +549,10 @@ function updateLensAndPen(t, cam) {
   else {
     lens.visible = true;
     let x, z, y = 1.7;
-    if (t < l1) { const u = easeOut(prog(t, l0, l1)); x = lerp(tgt.x + 34, tgt.x + 1.5, u); z = lerp(tgt.z + 16, tgt.z + 0.6, u); y += (1 - u) * 6; }
-    else if (t < l2) { const u = prog(t, l1, l2); x = tgt.x + 1.5 - u * 4.2 + Math.sin(u * 5) * 0.4; z = tgt.z + 0.6 + Math.sin(u * 4) * 0.35; }
-    else { const u = easeIn(prog(t, l2, l3)); x = lerp(tgt.x - 2.7, tgt.x + 30, u); z = lerp(tgt.z + 0.6, tgt.z - 18, u); y += u * 8; }
+    const ax0 = ATT_R.x - 2.6, ax1 = ATT_L.x + 2.8, az = ATT.z + 0.15;
+    if (t < l1) { const u = easeOut(prog(t, l0, l1)); x = lerp(ax0 + 30, ax0, u); z = lerp(az + 14, az, u); y += (1 - u) * 6; }
+    else if (t < l2) { const u = smooth(prog(t, l1, l2)); x = lerp(ax0, ax1, u); z = az + Math.sin(u * 4) * 0.25; }
+    else { const u = easeIn(prog(t, l2, l3)); x = lerp(ax1, ax1 + 34, u); z = lerp(az, az + 18, u); y += u * 8; }
     lens.position.set(x, y, z);
     lens.rotation.set(0.12, -0.55, 0.06);
     // magnified view: where camera ray through lens center hits the page
@@ -495,7 +560,7 @@ function updateLensAndPen(t, cam) {
     const k = (0.3 - cam.position.y) / tmpV.y;
     const hit = cam.position.clone().add(tmpV.multiplyScalar(k));
     const cx = ((hit.x + PW / 2) / PW) * MAIN_W, cy = ((hit.z + PH / 2) / PH) * MAIN_H;
-    const MAG = 1.85;
+    const MAG = 1.75;
     const rpx = (LENS_R / PW) * MAIN_W / MAG;
     const ctx = lensCanvas.getContext('2d');
     const S = lensCanvas.width;
@@ -503,34 +568,21 @@ function updateLensAndPen(t, cam) {
     ctx.save();
     ctx.beginPath(); ctx.arc(S / 2, S / 2, S / 2, 0, Math.PI * 2); ctx.clip();
     ctx.drawImage(mainComp, cx - rpx, cy - rpx, rpx * 2, rpx * 2, 0, 0, S, S);
-    // scramble target letters inside lens
-    const sc = S / (rpx * 2);
-    const R = T1;
-    const rx = (R.x - (cx - rpx)) * sc, ry = (R.y - (cy - rpx)) * sc, rw = R.w * sc, rh = R.h * sc;
-    if (rx < S && rx + rw > 0 && ry < S && ry + rh > 0) {
-      ctx.fillStyle = '#e9d873';
-      ctx.fillRect(rx, ry + rh * 0.04, rw, rh * 0.92);
-      const tick = Math.floor(t * 15);
-      const r = rng(tick * 7 + 3);
-      const glimpse = tick % 7 === 3;
-      const word = 'LES CHOSES,';
-      const alt = 'UN OBJET  ,';
-      ctx.fillStyle = '#1b1813';
-      const fs = rh * 1.02;
-      ctx.font = `900 ${fs}px "Playfair Display"`;
-      const cw = rw / word.length;
-      for (let j = 0; j < word.length; j++) {
-        let ch = word[j];
-        if (ch !== ' ' && ch !== ',') ch = glimpse ? alt[j] : (r() < 0.25 ? ch : String.fromCharCode(65 + Math.floor(r() * 26)));
-        const jy = (r() - 0.5) * rh * 0.12;
-        ctx.save();
-        ctx.translate(rx + cw * j + cw * 0.5, ry + rh * 0.86 + jy);
-        ctx.rotate((r() - 0.5) * 0.3);
-        ctx.textAlign = 'center';
-        ctx.fillText(ch, 0, 0);
-        ctx.restore();
-      }
-    }
+    // clean optical magnification: a slightly stronger zoom toward the rim (barrel feel) + thin colour fringe
+    ctx.globalAlpha = 0.35;
+    ctx.globalCompositeOperation = 'multiply';
+    const r2 = rpx * 0.93;
+    ctx.drawImage(mainComp, cx - r2, cy - r2, r2 * 2, r2 * 2, -S * 0.01, -S * 0.01, S * 1.02, S * 1.02);
+    ctx.globalCompositeOperation = 'source-over';
+    ctx.globalAlpha = 1;
+    const fr = ctx.createRadialGradient(S / 2, S / 2, S * 0.42, S / 2, S / 2, S / 2);
+    fr.addColorStop(0, 'rgba(255,90,40,0)'); fr.addColorStop(0.8, 'rgba(255,90,40,0.10)'); fr.addColorStop(1, 'rgba(40,120,255,0.18)');
+    ctx.fillStyle = fr; ctx.fillRect(0, 0, S, S);
+    // match the dim lamp-lit room (the glass is unlit)
+    ctx.globalCompositeOperation = 'multiply';
+    ctx.fillStyle = 'rgb(176,150,112)';
+    ctx.fillRect(0, 0, S, S);
+    ctx.globalCompositeOperation = 'source-over';
     // glass: edge darkening + highlight
     const g = ctx.createRadialGradient(S / 2, S / 2, S * 0.3, S / 2, S / 2, S / 2);
     g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(20,10,0,0.45)');
@@ -578,8 +630,9 @@ function updateLights(t) {
   key.intensity = 3.0 * fadeK;
   hemi.intensity = 1.25 * (night ? Math.max(0.05, fadeK) : 1);
   lamp.intensity = night ? 3.6 * prog(t, EV.lamp + 0.03, EV.lamp + 0.08) : 0;
-  lamp.position.set(tgt.x - 16, 44, tgt.z - 10);
-  lamp.target.position.set(tgt.x + 1, 0, tgt.z + 4);
+  lamp.position.set(tgt.x - 12, 46, tgt.z - 4);
+  lamp.target.position.set(lerp(tgt.x, ATT.x, 0.45), 0, lerp(tgt.z, ATT.z, 0.45));
+  lamp.angle = 0.5;
   // dust
   dustMat.opacity = night ? 0.55 * prog(t, EV.lamp + 0.1, EV.lamp + 0.8) : 0;
   if (night) {
@@ -619,6 +672,7 @@ function updateVerdict(t) {
 }
 
 function setScene(t) {
+  updateMontage(t);
   updateMain(t);
   updateOthers(t);
   updateLights(t);
@@ -638,7 +692,7 @@ function setScene(t) {
 const FPS = 60, SHUTTER = 0.5; // 180° shutter
 let prevCam = null;
 // never blur across a hard cut: keep shutter samples inside the shot that owns t
-const HARD_CUTS = [0.5, 1.0, 1.5, 2.0, 13.0, 14.0];
+const HARD_CUTS = [0.5, 1.0, 1.5, 2.0, ...EV.montage, EV.montageEnd, 13.0, 14.0];
 function inShot(t, ts) {
   for (const c of HARD_CUTS) { if (t >= c && ts < c) ts = c; else if (t < c && ts >= c) ts = c - 1e-4; }
   return ts;
@@ -653,6 +707,7 @@ function subSamplesFor(t) {
   const fastObj = others.some((o) => t > o.t - 0.65 && t < o.t + 0.05) || (t > EV.stamp - 0.55 && t < EV.stamp + 0.5) || (t > EV.lens[0] && t < EV.lens[3]) || (t > EV.circle[0] - 0.4 && t < EV.circle[1] + 0.6);
   if (fastObj) n = Math.max(n, 6);
   if (t < HOOK_END) return clamp(n, 4, 16);
+  if (t >= MCUTS[0] && t < MEND) return clamp(n, 4, 12);
   return clamp(n, 3, 10);
 }
 
