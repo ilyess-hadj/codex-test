@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><title>IL A VRAIMENT DIT ÇA ? — moteur</title>
+<style>html,body{margin:0;background:#000;overflow:hidden}#stage{position:relative;width:1080px;height:1920px}#stage canvas{position:absolute;left:0;top:0}</style>
+</head><body><div id="stage"><canvas id="ov" width="1080" height="1920" style="z-index:2"></canvas></div>
+<script type="module">
+const F = 'node_modules/@fontsource/';
+const fonts = [
+ ['Playfair Display', F+'playfair-display/files/playfair-display-latin-900-normal.woff2', {weight:'900'}],
+ ['Playfair Display', F+'playfair-display/files/playfair-display-latin-ext-900-normal.woff2', {weight:'900'}],
+ ['Playfair Display', F+'playfair-display/files/playfair-display-latin-700-italic.woff2', {weight:'700', style:'italic'}],
+ ['Playfair Display', F+'playfair-display/files/playfair-display-latin-400-italic.woff2', {weight:'400', style:'italic'}],
+ ['Anton', F+'anton/files/anton-latin-400-normal.woff2', {}],
+ ['Anton', F+'anton/files/anton-latin-ext-400-normal.woff2', {}],
+ ['Special Elite', F+'special-elite/files/special-elite-latin-400-normal.woff2', {}],
+ ['Old Standard TT', F+'old-standard-tt/files/old-standard-tt-latin-400-normal.woff2', {weight:'400'}],
+ ['Old Standard TT', F+'old-standard-tt/files/old-standard-tt-latin-700-normal.woff2', {weight:'700'}],
+];
+await Promise.all(fonts.map(async ([fam, url, d]) => { const f = new FontFace(fam, `url(${url})`, d); await f.load(); document.fonts.add(f); }));
+await document.fonts.ready;
+await import('./src/main.js');
+</script></body></html>
