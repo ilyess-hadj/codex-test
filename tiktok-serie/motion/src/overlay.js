@@ -107,15 +107,16 @@ export function drawOverlay(ctx, t, W, H, EV) {
     const push = 1 + smooth(prog(t, EV.question + 0.3, 13.0)) * 0.035;
     ctx.save();
     ctx.translate(W / 2 + sx, 1000 + sy); ctx.scale(push, push); ctx.translate(-W / 2, -1000);
-    const f1 = '400 170px "Anton"', f2 = '400 280px "Anton"', fq = '400 430px "Anton"';
+    const f1 = '400 142px "Anton"', f2 = '400 240px "Anton"', fq = '400 370px "Anton"';
     ctx.font = f2; const wDit = ctx.measureText('DIT ÇA').width + 5 * 5;
     ctx.font = fq; const wQ = ctx.measureText('?').width;
     const gap = 26, groupW = wDit + gap + wQ;
-    const L1 = layout(ctx, 'IL A VRAIMENT', f1, W / 2, 5);
-    const L2 = layout(ctx, 'DIT ÇA', f2, W / 2 - groupW / 2 + wDit / 2, 5);
+    const CX = W / 2 - 50;
+    const L1 = layout(ctx, 'IL A VRAIMENT', f1, CX, 5);
+    const L2 = layout(ctx, 'DIT ÇA', f2, CX - groupW / 2 + wDit / 2, 5);
     const style1 = { font: f1, fill: '#fff6e3', shadow: 'rgba(0,0,0,0.7)', sh: 12 };
     const style2 = { font: f2, fill: '#fff6e3', shadow: 'rgba(0,0,0,0.7)', sh: 16 };
-    const letters = [...L1.map((l) => ({ ...l, st: style1, y: 880 })), ...L2.map((l) => ({ ...l, st: style2, y: 1170 }))].filter((l) => l.ch !== ' ');
+    const letters = [...L1.map((l) => ({ ...l, st: style1, y: 900 })), ...L2.map((l) => ({ ...l, st: style2, y: 1160 }))].filter((l) => l.ch !== ' ');
     const stampState = (tt, i, l) => {
       const ti = EV.titleLetters[i];
       const p = prog(tt, ti - 0.08, ti);
@@ -132,7 +133,7 @@ export function drawOverlay(ctx, t, W, H, EV) {
       glyph(ctx, l.ch, stampState(t, i, l), l.st, stampState(t - dt, i, l));
     });
     // question mark
-    const qx = W / 2 - groupW / 2 + wDit + gap + wQ / 2, qy = 1215;
+    const qx = CX - groupW / 2 + wDit + gap + wQ / 2, qy = 1205;
     const qState = (tt) => {
       const q = EV.question;
       const p = prog(tt, q - 0.14, q);
@@ -179,9 +180,9 @@ export function drawOverlay(ctx, t, W, H, EV) {
       ctx.font = '700 46px "Inter"';
       ctx.textAlign = 'center';
       ctx.fillStyle = 'rgba(0,0,0,0.6)';
-      ctx.fillText('Sources en description', W / 2, 1532 + 3);
+      ctx.fillText('Sources en description', W / 2, 410 + 3);
       ctx.fillStyle = '#fff6e3';
-      ctx.fillText('Sources en description', W / 2, 1532 - (1 - sp) * 20);
+      ctx.fillText('Sources en description', W / 2, 410 - (1 - sp) * 20);
       ctx.globalAlpha = 1;
     }
   }

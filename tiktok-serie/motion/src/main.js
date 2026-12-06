@@ -284,8 +284,8 @@ const KEYS_A = [
   { t: 5.0, p: V(-14, 86, 66), l: V(0, 0, 4), fov: 50, ap: 10, roll: -0.05 },
   { t: 6.7, p: V(-26, 104, 54), l: V(-2, 0, -2), fov: 50, ap: 9, roll: -0.08 },
   { t: 7.7, p: V(-14, 44, tgt.z + 32), l: V(tgt.x, 0, tgt.z), fov: 48, ap: 22, roll: -0.04 },
-  { t: 8.9, p: V(-4, 19, tgt.z + 15), l: V(tgt.x + 0.5, 0, tgt.z), fov: 46, ap: 40, roll: 0.03 },
-  { t: 10.3, p: V(3, 16.5, tgt.z + 12), l: V(tgt.x + 1.5, 0, tgt.z + 0.5), fov: 46, ap: 45, roll: 0.06 },
+  { t: 8.9, p: V(-4, 22, tgt.z + 17), l: V(tgt.x + 0.5, 0, tgt.z), fov: 46, ap: 34, roll: 0.03 },
+  { t: 10.3, p: V(0, 42, tgt.z + 29), l: V(tgt.x, 0, tgt.z + 0.5), fov: 46, ap: 22, roll: 0.06 },
   { t: 11.6, p: V(1, 30, tgt.z + 14), l: V(0, 0, tgt.z + 3), fov: 48, ap: 60, roll: -0.05, focus: 9 },
   { t: 13.0, p: V(0, 40, tgt.z + 10), l: V(0, 0, tgt.z + 4), fov: 48, ap: 70, roll: -0.1, focus: 8 },
 ];
