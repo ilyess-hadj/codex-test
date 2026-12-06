@@ -12,7 +12,12 @@ for k in 0 1 2 3; do
   SKIP=1 node render.js "$FR" "$A" "$B" 1 > "$FR/../render_$k.log" 2>&1 &
 done
 wait
-python3 audio.py mix.wav
+if [ -f assets/music.wav ]; then
+  python3 mix.py mix_raw.wav assets            # real score + library SFX (see assets/SOURCES.md)
+  ffmpeg -v error -y -i mix_raw.wav -af "volume=6.8dB,alimiter=limit=0.89:attack=2:release=60:level=false" mix.wav
+else
+  python3 audio.py mix.wav                     # fallback: fully synthesized score + foley
+fi
 ffmpeg -y -framerate 60 -i "$FR/f_%06d.png" -i mix.wav -map 0:v:0 -map 1:a:0 \
   -c:v libx264 -preset slow -crf 16 -pix_fmt yuv420p -r 60 \
   -c:a aac -b:a 320k -ar 48000 -movflags +faststart "$OUT"

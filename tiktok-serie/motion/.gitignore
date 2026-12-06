@@ -2,3 +2,5 @@ node_modules/
 frames/
 *.wav
 *.log
+assets/*.wav
+assets/*.mp3

@@ -68,16 +68,17 @@ const dofPass = fsPass(
   { tCol: { value: accumRT.texture }, tDep: { value: depthTex }, near: { value: 0.5 }, far: { value: 2000 }, focus: { value: 30 }, aperture: { value: 0 }, maxBlur: { value: 22 }, res: { value: new THREE.Vector2(W, H) } },
 );
 const finalPass = fsPass(
-  `uniform sampler2D t; uniform float exposure; uniform float frame; uniform float vig; uniform float fade; uniform vec2 res; uniform float warm;
+  `uniform sampler2D t; uniform float exposure; uniform float frame; uniform float vig; uniform float fade; uniform vec2 res; uniform float warm; uniform float flash;
    varying vec2 vUv;
    vec3 aces(vec3 x){ return clamp((x*(2.51*x+0.03))/(x*(2.43*x+0.59)+0.14),0.,1.); }
    float hash(vec2 p){ p = fract(p*vec2(123.34,456.21)); p += dot(p,p+45.32); return fract(p.x*p.y); }
    void main(){
      vec2 d = vUv-0.5;
      float r2 = dot(d,d);
-     vec2 off = d*r2*0.012;
+     vec2 off = d*r2*(0.012 + flash*0.09);
      vec3 c = vec3(texture2D(t,vUv+off).r, texture2D(t,vUv).g, texture2D(t,vUv-off).b);
-     c *= exposure;
+     c *= exposure*(1.0 + flash*1.6);
+     c += flash*0.025;
      c = aces(c);
      c = mix(c, c*vec3(1.04,1.0,0.93), warm);
      c = pow(c, vec3(1.0/2.2));
@@ -87,7 +88,7 @@ const finalPass = fsPass(
      c *= fade;
      gl_FragColor = vec4(c,1.);
    }`,
-  { t: { value: dofRT.texture }, exposure: { value: 1 }, frame: { value: 0 }, vig: { value: 0.45 }, fade: { value: 1 }, res: { value: new THREE.Vector2(W, H) }, warm: { value: 0.6 } },
+  { t: { value: dofRT.texture }, exposure: { value: 1 }, frame: { value: 0 }, vig: { value: 0.45 }, fade: { value: 1 }, res: { value: new THREE.Vector2(W, H) }, warm: { value: 0.6 }, flash: { value: 0 } },
 );
 
 // ---------------- scene ----------------
@@ -166,6 +167,8 @@ const T1 = unionRect(main.rects.target), T2 = unionRect(main.rects.target2);
 const tgt = px2w(T1.x + T1.w / 2, T1.y + T1.h / 2);
 const tgt2 = px2w(T2.x + T2.w / 2, T2.y + T2.h / 2);
 const lhw = (tgt2.z - tgt.z) / 3; // headline line height in world units
+const wordAt = (k) => { const u = unionRect(main.rects[k]); const c = px2w(u.x + u.w / 2, u.y + u.h / 2); c.y = 0.3; c.w = (u.w / MAIN_W) * PW; return c; };
+const W_QUO = wordAt('quo'), W_MAL = wordAt('mal'), W_NOM = wordAt('nommer'), W_L3 = wordAt('l3'), W_L4 = wordAt('l4'), W_END = wordAt('quoEnd');
 
 // other pages
 const OW = 1024, OH = Math.round(1024 * PH / PW);
@@ -277,9 +280,6 @@ scene.add(stamp);
 // ---------------- camera keys ----------------
 const V = (x, y, z) => new THREE.Vector3(x, y, z);
 const KEYS_A = [
-  { t: 0.0, p: V(tgt.x - 9, 12, tgt.z - lhw + 12.5), l: V(tgt.x - 6, 0, tgt.z - lhw - 0.3), fov: 48, ap: 42, roll: 0.06 },
-  { t: 1.1, p: V(tgt.x - 1, 12, tgt.z + 11), l: V(tgt.x - 2.5, 0, tgt.z - lhw * 0.3), fov: 48, ap: 40, roll: 0.03 },
-  { t: 2.2, p: V(tgt.x + 3, 20, tgt.z + 22), l: V(0, 0, tgt.z + lhw * 0.7), fov: 50, ap: 40, roll: 0 },
   { t: 3.1, p: V(-1.5, 54, tgt.z + 50), l: V(-1, 0, tgt.z + lhw * 1.1), fov: 50, ap: 14, roll: -0.02 },
   { t: 5.0, p: V(-14, 86, 66), l: V(0, 0, 4), fov: 50, ap: 10, roll: -0.05 },
   { t: 6.7, p: V(-26, 104, 54), l: V(-2, 0, -2), fov: 50, ap: 9, roll: -0.08 },
@@ -321,7 +321,79 @@ function sampleKeys(keys, t, field) {
 // smooth value noise for handheld feel
 function noise1(x, seed) { const i = Math.floor(x), f = x - i; const h = (n) => { const s = Math.sin(n * 127.1 + seed * 311.7) * 43758.5453; return s - Math.floor(s); }; return lerp(h(i), h(i + 1), smooth(f)) * 2 - 1; }
 
+// ---------------- hook (0 → 3.1 s): five hard-cut shots on the 120 BPM grid ----------------
+const expoOut = (u) => (u >= 1 ? 1 : 1 - Math.pow(2, -9 * u));
+const A = (v, x, y, z) => v.clone().add(V(x, y, z));
+const HOOK_END = KEYS_A[0].t; // 3.1
+const HOOK = [
+  // S1 macro « MAL — violent push-in that crawls (speed ramp)
+  { t0: 0.0, t1: 0.5, ease: expoOut,
+    a: { p: A(W_QUO, -2.2, 9.5, 9.0), l: A(W_QUO, 1.6, 0, -0.2), fov: 44, ap: 46, roll: 0.16 },
+    b: { p: A(W_QUO, 0.4, 4.6, 4.4), l: A(W_QUO, 2.4, 0, -0.3), fov: 40, ap: 52, roll: 0.1 } },
+  // S2 low dutch track along NOMMER, rack focus, light sweep
+  { t0: 0.5, t1: 1.0, ease: (u) => u * (1.25 - 0.25 * u),
+    a: { p: A(W_NOM, -W_NOM.w * 0.45, 6.5, 10.5), l: A(W_NOM, -W_NOM.w * 0.05, 0, -0.4), fov: 44, ap: 44, roll: -0.22, fk: 0.6 },
+    b: { p: A(W_NOM, W_NOM.w * 0.05, 6.0, 10.0), l: A(W_NOM, W_NOM.w * 0.45, 0, -0.4), fov: 42, ap: 44, roll: -0.26, fk: 1.0 } },
+  // S3 overhead diagonal punch on LES CHOSES (highlighter swipe)
+  { t0: 1.0, t1: 1.5, ease: expoOut,
+    a: { p: A(tgt, 0.5, 40, 1.5), l: A(tgt, 0, 0, 0), fov: 46, ap: 16, roll: -0.5 },
+    b: { p: A(tgt, 0.2, 27, 0.6), l: A(tgt, 0, 0, 0), fov: 46, ap: 22, roll: -0.42 } },
+  // S4 low drift up the page on C'EST AJOUTER / AU MALHEUR, then whip pan right
+  { t0: 1.5, t1: 2.0, ease: (u) => u,
+    a: { p: A(W_L4, -6, 7, 15), l: A(W_L3, -2, 0, 0), fov: 48, ap: 34, roll: 0.12 },
+    b: { p: A(W_L4, -4.5, 7, 14), l: A(W_L3, 0, 0, 0), fov: 48, ap: 34, roll: 0.1 },
+    whip: { t0: 1.76, dl: V(46, 0, 18), roll: 0.35 } },
+  // S5 slam on DU MONDE » then crash zoom out to the whole page
+  { t0: 2.0, t1: HOOK_END, crash: true,
+    a: { p: A(tgt2.clone().lerp(W_END, 0.72), 0, 21, 12), l: A(tgt2.clone().lerp(W_END, 0.72), 0, 0, 0.2), fov: 42, ap: 26, roll: 0.3 },
+    b: { p: KEYS_A[0].p, l: KEYS_A[0].l, fov: KEYS_A[0].fov, ap: KEYS_A[0].ap, roll: KEYS_A[0].roll } },
+];
+const HOOK_CUTS = [[0.0, 1.0], [0.5, 0.35], [1.0, 0.55], [1.5, 0.3], [2.0, 0.6]];
+function hookCam(t) {
+  const s = HOOK.find((h) => t >= h.t0 && t < h.t1) || HOOK[HOOK.length - 1];
+  const u = prog(t, s.t0, s.t1);
+  let p, l, fov, ap, roll, fk;
+  if (s.crash) {
+    // hold the slam 0.1 s, then pull out hard and hand over at KEYS_A velocity
+    const hold = 0.1, d = s.t1 - s.t0 - hold;
+    const v = clamp((t - s.t0 - hold) / d);
+    const vEnd = KEYS_A[1].p.clone().sub(KEYS_A[0].p).multiplyScalar(d / (KEYS_A[1].t - KEYS_A[0].t));
+    const P0 = s.a.p, P1 = s.b.p, m0 = P1.clone().sub(P0).multiplyScalar(2.6);
+    const h00 = 2 * v ** 3 - 3 * v ** 2 + 1, h10 = v ** 3 - 2 * v ** 2 + v, h01 = -2 * v ** 3 + 3 * v ** 2, h11 = v ** 3 - v ** 2;
+    p = P0.clone().multiplyScalar(h00).add(m0.multiplyScalar(h10)).add(P1.clone().multiplyScalar(h01)).add(vEnd.multiplyScalar(h11));
+    const w = expoOut(v);
+    l = s.a.l.clone().lerp(s.b.l, smooth(Math.min(1, v * 1.4)));
+    fov = lerp(s.a.fov, s.b.fov, w); ap = lerp(s.a.ap, s.b.ap, w); roll = lerp(s.a.roll, s.b.roll, w);
+  } else {
+    const e = s.ease(u);
+    p = s.a.p.clone().lerp(s.b.p, e); l = s.a.l.clone().lerp(s.b.l, e);
+    fov = lerp(s.a.fov, s.b.fov, e); ap = lerp(s.a.ap, s.b.ap, e); roll = lerp(s.a.roll, s.b.roll, e);
+    if (s.a.fk !== undefined) fk = lerp(s.a.fk, s.b.fk, smooth(prog(t, s.t0 + 0.05, s.t0 + 0.32)));
+    if (s.whip && t > s.whip.t0) {
+      const w = easeIn(prog(t, s.whip.t0, s.t1));
+      l.add(s.whip.dl.clone().multiplyScalar(w));
+      roll += s.whip.roll * w;
+    }
+  }
+  let focus = p.distanceTo(l) * (fk ?? 1);
+  // impact kick on each cut
+  for (const [c, amp] of HOOK_CUTS) {
+    if (t >= c && t < c + 0.3) {
+      const k = Math.exp(-(t - c) * 16) * amp * 0.5;
+      p.x += Math.sin((t - c) * 90) * k; p.z += Math.cos((t - c) * 75) * k * 0.7; roll += Math.sin((t - c) * 80) * k * 0.02;
+    }
+  }
+  return { p, l, fov, ap, roll, focus };
+}
+// flash on hook cuts (and the verdict / stamp hits)
+function flashAt(t) {
+  let f = 0;
+  for (const [c, amp] of [...HOOK_CUTS, [EV.question, 0.5], [EV.verdict, 0.6], [EV.stamp, 0.7]]) if (t >= c && t < c + 0.25) f += amp * Math.exp(-(t - c) * 26);
+  return f;
+}
+
 function cameraAt(t) {
+  if (t < HOOK_END) return hookCam(t);
   const keys = t < 13.0 ? KEYS_A : KEYS_B;
   const p = sampleKeys(keys, t, 'p');
   const l = sampleKeys(keys, t, 'l');
@@ -348,19 +420,22 @@ function cameraAt(t) {
 // ---------------- dynamic state ----------------
 const highlightTimes = others.map((o) => [o.t + 0.2, o.t + 0.55]);
 const MAIN_HL = [EV.mainHighlight, EV.mainHighlight + 0.42];
+const HOOK_HL = EV.hookHighlight;
 const CIRCLE = [EV.circle[0], EV.circle[1]];
 let mainKey = '';
 
 function updateMain(t) {
+  const hh = prog(t, HOOK_HL[0], HOOK_HL[1]);
   const hp = smooth(prog(t, MAIN_HL[0], MAIN_HL[1]));
   const cp = prog(t, CIRCLE[0], CIRCLE[1]);
-  const k = hp.toFixed(3) + '|' + cp.toFixed(3);
+  const k = hh.toFixed(3) + '|' + hp.toFixed(3) + '|' + cp.toFixed(3);
   if (k === mainKey) return;
   mainKey = k;
   const ctx = mainComp.getContext('2d');
   ctx.globalCompositeOperation = 'source-over';
   ctx.drawImage(main.canvas, 0, 0);
-  drawHighlight(ctx, main.rects.target, hp, 1, 2);
+  drawHighlight(ctx, main.rects.target, hh, 1, 2);
+  drawHighlight(ctx, main.rects.target2, hp, 3, 2);
   drawCircle(ctx, { x: T1.x, y: T1.y, w: T1.w, h: T1.h }, smooth(cp), 2);
   mainTex.needsUpdate = true;
 }
@@ -482,7 +557,22 @@ function updateLensAndPen(t, cam) {
   }
 }
 
+function hookLight(t) {
+  // 0 → 2 s: dark room, one hard spot hunting the words; lights slam on at the 2.0 hit
+  key.intensity = 0.35; hemi.intensity = 0.3; lamp.intensity = 7.5; lamp.angle = 0.3;
+  dustMat.opacity = 0;
+  if (t < 0.5) { lamp.position.copy(A(W_QUO, -14, 30, -10)); lamp.target.position.copy(A(W_QUO, 2, 0, 0)); }
+  else if (t < 1.0) {
+    const u = lerp(0.3, 1, smooth(prog(t, 0.5, 1.0)));
+    lamp.position.copy(A(W_NOM, lerp(-34, 18, u), 30, -6));
+    lamp.target.position.copy(A(W_NOM, lerp(-W_NOM.w * 1.0, W_NOM.w * 1.0, u), 0, 0));
+    lamp.angle = 0.34;
+  } else if (t < 1.5) { lamp.position.copy(A(tgt, -10, 40, -6)); lamp.target.position.copy(tgt); lamp.angle = 0.38; }
+  else { lamp.position.copy(A(W_L3, -16, 30, 4)); lamp.target.position.copy(A(W_L3, 4, 0, 4)); lamp.angle = 0.45; }
+}
 function updateLights(t) {
+  lamp.angle = 0.42;
+  if (t < 2.0) return hookLight(t);
   const night = t >= EV.lamp && t < 13.0;
   const fadeK = night ? Math.max(0.06, 1 - prog(t, EV.lamp, EV.lamp + 0.09)) : 1;
   key.intensity = 3.0 * fadeK;
@@ -547,15 +637,22 @@ function setScene(t) {
 // ---------------- frame render ----------------
 const FPS = 60, SHUTTER = 0.5; // 180° shutter
 let prevCam = null;
+// never blur across a hard cut: keep shutter samples inside the shot that owns t
+const HARD_CUTS = [0.5, 1.0, 1.5, 2.0, 13.0, 14.0];
+function inShot(t, ts) {
+  for (const c of HARD_CUTS) { if (t >= c && ts < c) ts = c; else if (t < c && ts >= c) ts = c - 1e-4; }
+  return ts;
+}
 function subSamplesFor(t) {
   // estimate on-screen speed from camera motion over one frame
-  const a = cameraAt(t - 0.5 / FPS), b = cameraAt(t + 0.5 / FPS);
+  const a = cameraAt(inShot(t, t - 0.5 / FPS)), b = cameraAt(inShot(t, t + 0.5 / FPS));
   const dPos = a.p.distanceTo(b.p) / Math.max(5, a.p.distanceTo(a.l));
   const da = new THREE.Vector3().subVectors(a.l, a.p).normalize().angleTo(new THREE.Vector3().subVectors(b.l, b.p).normalize());
   const px = (dPos + da) * H / (2 * Math.tan((a.fov * Math.PI) / 360));
   let n = Math.ceil(px * SHUTTER / 2.0);
   const fastObj = others.some((o) => t > o.t - 0.65 && t < o.t + 0.05) || (t > EV.stamp - 0.55 && t < EV.stamp + 0.5) || (t > EV.lens[0] && t < EV.lens[3]) || (t > EV.circle[0] - 0.4 && t < EV.circle[1] + 0.6);
   if (fastObj) n = Math.max(n, 6);
+  if (t < HOOK_END) return clamp(n, 4, 16);
   return clamp(n, 3, 10);
 }
 
@@ -571,7 +668,7 @@ window.renderAt = function renderAt(t, frameIndex = 0) {
   for (let k = 0; k < n; k++) {
     // center sample last so depth matches center time
     const order = k === n - 1 ? 0 : (k < (n - 1) / 2 ? -(k + 1) : k - Math.floor((n - 1) / 2) + 1);
-    const ts = t + (order / n) * (SHUTTER / FPS);
+    const ts = inShot(t, t + (order / n) * (SHUTTER / FPS));
     c = setScene(ts);
     const jx = k === n - 1 ? 0 : halton(k + 1, 2) - 0.5, jy = k === n - 1 ? 0 : halton(k + 1, 3) - 0.5;
     camera.setViewOffset(W, H, jx, jy, W, H);
@@ -595,8 +692,10 @@ window.renderAt = function renderAt(t, frameIndex = 0) {
   renderer.render(dofPass.s, fsCam);
   // final grade
   const night = t >= EV.lamp && t < 13.0;
-  finalPass.m.uniforms.exposure.value = night ? 1.3 : 1.12;
-  finalPass.m.uniforms.vig.value = night ? 0.85 : 0.5;
+  const hookDark = t < 2.0;
+  finalPass.m.uniforms.exposure.value = hookDark ? 1.35 : night ? 1.3 : 1.2;
+  finalPass.m.uniforms.vig.value = hookDark ? 0.95 : night ? 0.85 : 0.5;
+  finalPass.m.uniforms.flash.value = flashAt(t);
   finalPass.m.uniforms.frame.value = frameIndex;
   finalPass.m.uniforms.fade.value = (t >= 13.0 && t < 14.0 ? 0 : (t >= 14.0 && t < 14.12 ? smooth((t - 14) / 0.12) : 1));
   renderer.setRenderTarget(null);

@@ -189,11 +189,11 @@ export function drawMainPage(W, H) {
   ctx.fillStyle = INK;
   // headline – explicit lines
   const lines = [
-    [{ t: '«' }, { t: 'MAL' }, { t: 'NOMMER' }],
+    [{ t: '«', key: 'quo' }, { t: 'MAL', key: 'mal' }, { t: 'NOMMER', key: 'nommer' }],
     [{ t: 'LES', key: 'target' }, { t: 'CHOSES,', key: 'target' }],
-    [{ t: "C'EST" }, { t: 'AJOUTER' }],
-    [{ t: 'AU' }, { t: 'MALHEUR' }],
-    [{ t: 'DU', key: 'target2' }, { t: 'MONDE', key: 'target2' }, { t: '»' }],
+    [{ t: "C'EST", key: 'l3' }, { t: 'AJOUTER', key: 'l3' }],
+    [{ t: 'AU', key: 'l4' }, { t: 'MALHEUR', key: 'l4' }],
+    [{ t: 'DU', key: 'target2' }, { t: 'MONDE', key: 'target2' }, { t: '»', key: 'quoEnd' }],
   ];
   let fs = 150 * s;
   ctx.font = `900 ${fs}px "Playfair Display"`;

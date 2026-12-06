@@ -1,14 +1,14 @@
 # Moteur motion — « IL A VRAIMENT DIT ÇA ? »
 
 Blocs réutilisables codés (Three.js + Canvas, rendu image par image, déterministe) :
-1. **Accroche** — macro sur le gros titre imprimé.
+1. **Accroche (0–3 s)** — 5 plans coupés sur la grille 120 BPM : macro « MAL (push-in en rampe de vitesse), travelling hollandais sur NOMMER avec balayage de lumière et bascule de point, plongée diagonale + surligneur sur LES CHOSES, dérive puis whip pan, impact sur DU MONDE » et crash zoom arrière. Flash + aberration chromatique à chaque coupe, pièce noire jusqu'à l'impact de 2.0 s.
 2. **Revue de presse** — journaux inventés qui tombent sur le bureau, surligneur sur les mots visés, « ELLE EST PARTOUT. ».
 3. **Bascule enquête** — lampe, loupe qui brouille les mots, stylo rouge qui entoure, « SAUF QUE… ».
 4. **Titre de série** — lettres frappées une à une + « ? » rouge.
 5. **Interstitiel** — « … 60 SECONDES PLUS TARD ».
 6. **Verdict** — fiche d'archive, phrase virale barrée, vraie phrase, tampon (DÉFORMÉ), source.
 
-Storyboard et options : `STORYBOARD.md`. Timeline image + son partagée : `events.json`.
+Storyboard et options : `STORYBOARD.md`. Les impacts de la musique tombent sur 0 / 2 / 6 / 10 / 12 / 14 / 18 s (`musicOffset` = 0.2 s) : les coupes et les gros événements sont posés dessus. Timeline image + son partagée : `events.json`.
 
 ## Fichiers
 | Fichier | Rôle |
@@ -19,7 +19,8 @@ Storyboard et options : `STORYBOARD.md`. Timeline image + son partagée : `event
 | `src/overlay.js` | Typographie écran animée lettre par lettre |
 | `events.json` | Toutes les dates clés (image ET son lisent ce fichier) |
 | `render.js` | Rend les PNG via Chromium headless : `node render.js <dossier> [de] [à] [pas]` |
-| `audio.py` | Musique + bruitages synthétisés, calés sur `events.json` → `mix.wav` |
+| `mix.py` | Mix réel : musique générée + bruitages de bibliothèque (Epidemic Sound, vidIQ) posés sur `events.json` → `mix.wav` (fichiers dans `assets/`, voir `assets/SOURCES.md`) |
+| `audio.py` | Repli 100 % synthétisé si `assets/` est vide |
 | `build.sh` | Tout enchaîner → MP4 |
 
 ## Produire la vidéo
