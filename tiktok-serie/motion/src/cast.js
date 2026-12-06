@@ -5,15 +5,15 @@ import { RoundedBoxGeometry } from '../node_modules/three/examples/jsm/geometrie
 
 const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const rbox = (w, h, d, r = 0.08) => new RoundedBoxGeometry(w, h, d, 3, Math.min(r, w / 2 - 1e-3, h / 2 - 1e-3, d / 2 - 1e-3));
-const M = (color, rough = 0.75, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0, ...extra });
-function ctex(w, h, draw) {
+export const M = (color, rough = 0.75, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: 0, ...extra });
+export function ctex(w, h, draw) {
   const c = document.createElement('canvas'); c.width = w; c.height = h;
   draw(c.getContext('2d'), w, h);
   const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
   return { canvas: c, tex: t };
 }
-const TM = (draw, w = 512, h = 512, rough = 0.8) => new THREE.MeshStandardMaterial({ map: ctex(w, h, draw).tex, roughness: rough });
-function mesh(geo, mat, x = 0, y = 0, z = 0, parent) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); parent?.add(m); return m; }
+export const TM = (draw, w = 512, h = 512, rough = 0.8) => new THREE.MeshStandardMaterial({ map: ctex(w, h, draw).tex, roughness: rough });
+export function mesh(geo, mat, x = 0, y = 0, z = 0, parent) { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); parent?.add(m); return m; }
 
 // ---------------- fabric textures ----------------
 function knit(base, dark) {
@@ -64,7 +64,7 @@ function hoodie(x, W, H) {
 }
 
 // ---------------- faces ----------------
-function drawFace(ctx, S, F, e) {
+export function drawFace(ctx, S, F, e) {
   ctx.clearRect(0, 0, S, S);
   ctx.fillStyle = F.skin; ctx.fillRect(0, 0, S, S);
   const sh = ctx.createLinearGradient(0, S * 0.5, 0, S); sh.addColorStop(0, 'rgba(0,0,0,0)'); sh.addColorStop(1, 'rgba(80,30,10,0.18)');
@@ -90,7 +90,8 @@ function drawFace(ctx, S, F, e) {
       ctx.fillStyle = '#fff'; ctx.beginPath(); ctx.arc(cx + lookX - rw * 0.32, ey - rh * 0.28, rw * 0.28, 0, Math.PI * 2); ctx.fill();
       ctx.beginPath(); ctx.arc(cx + lookX + rw * 0.25, ey + rh * 0.3, rw * 0.12, 0, Math.PI * 2); ctx.fill();
       if (lid > 0) { ctx.fillStyle = F.lid || F.skin; ctx.fillRect(cx - rw * 1.4, ey - rh * 1.3, rw * 2.8, rh * 1.3 * lid * 1.6); ctx.strokeStyle = 'rgba(40,20,10,0.6)'; ctx.lineWidth = S * 0.012; ctx.beginPath(); ctx.moveTo(cx - rw * 1.3, ey - rh * 1.3 + rh * 1.3 * lid * 1.6); ctx.lineTo(cx + rw * 1.3, ey - rh * 1.3 + rh * 1.3 * lid * 1.6); ctx.stroke(); }
-      ctx.strokeStyle = 'rgba(30,15,8,0.8)'; ctx.lineWidth = S * 0.012; ctx.beginPath(); ctx.ellipse(cx, ey, rw * 1.25, rh * 1.15, 0, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+      ctx.strokeStyle = 'rgba(30,15,8,0.9)'; ctx.lineWidth = S * 0.012 * (F.lidW || 1); ctx.lineCap = 'round'; ctx.beginPath(); ctx.ellipse(cx, ey, rw * 1.25, rh * 1.15, 0, Math.PI * 1.05, Math.PI * 1.95); ctx.stroke();
+      if (F.lashes) { ctx.lineWidth = S * 0.01; for (let k = 0; k < 3; k++) { const a0 = Math.PI * (sx > 0 ? 1.8 - k * 0.09 : 1.2 + k * 0.09); const px = cx + Math.cos(a0) * rw * 1.25, py = ey + Math.sin(a0) * rh * 1.15; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(px + sx * S * 0.022, py - S * 0.02); ctx.stroke(); } }
     }
     F.eyeExtra?.(ctx, S, cx, ey, sx, e);
   }
@@ -126,7 +127,7 @@ function drawFace(ctx, S, F, e) {
 
 // ---------------- body plan ----------------
 // B: { headS, torso:[w,h,d], legs:[w,len], arms:[w,len], hipY, hunch, belly, shoe:[w,h,d,color] }
-function body(spec) {
+export function body(spec) {
   const B = spec.body;
   const g = new THREE.Group();
   const rig = new THREE.Group(); g.add(rig);
@@ -364,7 +365,7 @@ export function pose(ch, t, st = {}) {
   ch.legL.rotation.x = Math.sin(ph) * 0.7 * w; ch.legR.rotation.x = -Math.sin(ph) * 0.7 * w;
   const sw = Math.sin(ph) * 0.8 * w;
   const upL = st.armUpL ?? id.armUpL ?? 0, upR = st.armUpR ?? id.armUpR ?? 0;
-  ch.armL.rotation.set(-sw - upL * 2.2, 0, 0.06 + (st.armOutL || 0) - (id.armIn || 0) * 0.3);
-  ch.armR.rotation.set(sw - upR * 2.2, 0, -0.06 - (st.armOutR || 0) + (id.armIn || 0) * 0.3);
+  ch.armL.rotation.set(-sw - upL * 2.2, 0, -0.06 - (st.armOutL || 0) + (id.armIn || 0) * 0.3);
+  ch.armR.rotation.set(sw - upR * 2.2, 0, 0.06 + (st.armOutR || 0) - (id.armIn || 0) * 0.3);
   ch.neck.rotation.set((st.nod || 0), (st.look ?? id.look ?? 0), (st.tilt ?? id.tilt ?? 0));
 }

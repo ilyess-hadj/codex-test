@@ -53,3 +53,9 @@ Journaux = noms inventés (aucun logo réel). Source réelle affichée sur la fi
 - `src/cast.js` : Nanna Ouardia, Moh, Massi — silhouette propre à chacun, nez 3D, accessoires 3D, idle de personnalité (`makeCast()`, `pose(ch, t, overrides)`).
 - `sheet.html` + `src/sheet.js` : fiche casting (frame 0 = lineup, 1 = expressions, 2 = dos).
   `PAGE=sheet.html EVENTS=sheet-events.json node render.js <out> 0 2`
+
+## Style « LANTERNE » (cast v3)
+- `src/family.js` : Nanna, Tino, Taz (designs de l'auteur, sans logos).
+- `src/look.js` : toon + contours + post (bloom, streak, halftone, grade, mode rêve).
+- `src/salon.js` : salon de nuit + coin flashback 1944.
+- `style.html` / `src/style.js` : 3 style frames. `PAGE=style.html EVENTS=style-events.json node render.js <out> 0 2`

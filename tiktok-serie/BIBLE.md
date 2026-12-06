@@ -8,6 +8,16 @@ Ton : comédie de personnages + enquête sourcée. On rit des personnages, jamai
 
 ---
 
+## Cast v3 (validé par l'auteur — remplace le v2 ci-dessous pour les rôles)
+- **NANNA** — la mère de Tino, âge indéfini (« toujours vieille, même dans le passé »). Hijab rose, robe brodée, **la claquette en main** = son arme et son tampon de verdict.
+- **TINO** (17 ans) — le fils. Pull rouge col V, chemise + cravate, velours beige. Grand, élancé, sourire en coin. Dit « Raconte-nous, Mma ».
+- **TAZ** (17 ans) — **le meilleur pote** de Tino (pas un neveu). Veste polaire bleu glacier, polo noir, jogging gris, puce d'oreille. Petit, carré, sourcils froncés. Appelle la mère de son pote « Khalti » (usage normal pour la mère d'un ami).
+- Duo de potes du même âge = moteur comique principal. Silhouettes : Tino grand/fin, Taz petit/large, Nanna petite/ronde.
+- **Aucun logo** (ni marque de vêtement, ni Roblox).
+
+### Style visuel « LANTERNE » (moteur code, `motion/src/look.js`)
+Mélange : figurines blocky en **cel-shading** 4 tons + **contour encre** brun chaud · lumière ciné : clé ambre (lanterne) / contre-jour bleu lune (complémentaires) · poussières en suspension, bloom, **traînées anamorphiques** · **trame de points risographie** dans les ombres · split-tone sarcelle/ambre, grain papier, vignette · **mode rêve** pour les flashbacks (sépia, bords nuageux, ondulation, aberration chromatique).
+
 ## La famille (cast v2)
 
 Principe de design : chaque perso se lit **en silhouette seule** (petite-ronde / grand-ventru / maigre-touffu), a **un objet-signature**, **une imperfection** (dent en or, poches sous les yeux, appareil dentaire) et **une façon de bouger**.
