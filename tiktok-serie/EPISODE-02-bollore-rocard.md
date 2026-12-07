@@ -60,7 +60,7 @@ Un fichier par réplique, nom exact, voix seule, WAV ou MP3 HQ, ~0,2 s de silenc
 | `ep02_TI1` | TINO | Raconte-nous, Mma. | Doux |
 | `ep02_N2` | NANNA | En 99, un monsieur rêvait d'un train qui sort le Niger de sa prison de sable, jusqu'à la mer. Le Niger, le Bénin, le Burkina signent. Moi, je conduisais le train. | Conteuse, fière sur la fin |
 | `ep02_T4` | TAZ | Attends… t'étais déjà là en 99 ?! Et t'étais déjà vieille ?! | Choqué |
-| `ep02_N3` | NANNA | Skout wlidi. Tu me dis si ce que j'ai imaginé te plaît. | Sec, puis tout doux |
+| `ep02_N3` | NANNA | Skout wlidi, wella ma takoulch ! | Sec — **déjà reçu** (`nanna_1.mp3`) |
 | `ep02_N4` | NANNA | Michel Rocard, l'ancien Premier ministre, s'engage. Mais le train coûte des milliards, et l'argent ne vient pas. En 2014, Bolloré lance son propre chantier. Sans eux. | Grave sur « Sans eux » |
 | `ep02_N5` | NANNA | Bosio dit : on nous a volé le projet. Les pays disent : votre accord ne vous donnait pas l'exclusivité. Et depuis, procès sur procès. | Neutre |
 | `ep02_N6` | NANNA | Volé ? C'est ce que dit Bosio. Mais aucun juge ne l'a dit. | Ferme |
@@ -80,6 +80,23 @@ Transcription automatique (Whisper small), à confirmer par l'auteur.
 | `tino_1.mp3` (1,6 s) | TINO | « Raconte-nous, Mma ! » (le « Mma » est nasal, l'ASR le rate) | TI1 |
 
 **Manque pour raconter l'histoire** : N2, N4, N5, N6 (la narration de la Nanna), N7, N8, TI2, T5.
+
+## Montage partie 1 (0–33 s, voix reçues) — `motion/ep02.html` + `ep02-events.json` + `ep02_mix.py`
+| Temps | Plan | Son |
+|---|---|---|
+| 0–3,8 | Hall du tribunal en ombres anonymes, la main tendue, le geste, éclair avant contact, police | Air froid, pas, claque |
+| 3,8–5,6 | Carton noir : « Vous êtes un voleur, vous avez volé Michel Rocard ! » + sources | Boum, frappe machine |
+| 5,6–8,7 | Taz brandit son téléphone (appli inventée « ALERTE INFO ») | « Khalti, regarde ! » · « C'est vrai ça ? » |
+| 8,7–11 | Nanna, verre de thé, clin d'œil | « J'étais là quand ça s'est passé, wlidi. » |
+| 11–12,9 | Taz sceptique | « C'était y'a 27 ans ! » |
+| 12,9–14,8 | Tino | « Raconte-nous, Mma ! » |
+| 14,8–16,4 | Plongée dans l'œil de la Nanna | Whoosh, riser |
+| 16,4–20,4 | Carte 1999 : Niger sans mer, rail tracé jusqu'à Cotonou, petit train rose | *(place de N2)* |
+| 20,4–25 | Train dans le désert, Nanna conductrice, casquette, 2 coups de klaxon | Chug, klaxon |
+| 25–29 | Retour salon, Taz choqué | « T'étais déjà là en 99 ? » · « T'étais déjà vieille ! » |
+| 29–33 | Claquette | « Skout wlidi, wella ma takoulch ! » |
+
+Quand N2 arrive : allonger la carte + le train à la durée de N2 (~10 s) et décaler la suite.
 
 ## Vidéo de la gifle (référence)
 `ref_gifle_CLPRESS.mp4` : images de l'agence **CLPRESS** (logo incrusté). Déroulé : poignée de main proposée (~2–3 s), gifle (~3–4 s), doigt pointé + « Vous avez volé Michel Rocard » (~6 s), police (~7 s).

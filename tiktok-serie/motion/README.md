@@ -64,3 +64,10 @@ Journaux = noms inventés (aucun logo réel). Source réelle affichée sur la fi
 - `scene.html` + `src/scene.js` + `scene-events.json` : « J'étais là, wlidi » → plongée rêve → reconstitution 1944 → « t'étais aussi vieille ?! » → « Skout wlidi » (claquette) → retour rêve.
 - `scene_mix.py` : musique sèche au salon, filtrée + écho dans le rêve, silence comique sur l'interruption, SFX.
   `PAGE=scene.html EVENTS=scene-events.json node render.js <out>` puis `python3 scene_mix.py out.wav`.
+
+## Épisode 02 — partie 1 (`ep02.html`)
+- Décors : `src/ep02sets.js` — hall du tribunal en ombres anonymes (x = -60), train du rêve 1999 conduit par la Nanna (x = -700). Chaque plan n'affiche que son décor (lumières comprises).
+- Timeline : `ep02-events.json` (plans, répliques avec extrait exact de chaque prise). Les sous-titres et la bouche sont calculés depuis `lines`.
+- Son : `python3 ep02_mix.py out.wav` (lit les mp3 de `assets/voices/ep02/`, hors git).
+- Rendu : `PAGE=ep02.html EVENTS=ep02-events.json node render.js frames 0 1979 2` (30 i/s) puis ffmpeg avec `alimiter=limit=0.8:level=disabled`.
+- Banc d'essai des décors : `ep02test.html`.

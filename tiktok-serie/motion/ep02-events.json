@@ -1,0 +1,21 @@
+{
+ "fps": 60,
+ "end": 33.0,
+ "shots": [
+  {"t": 0.0, "k": "trib"}, {"t": 3.8, "k": "quote"}, {"t": 5.6, "k": "taz1"}, {"t": 8.7, "k": "n1"},
+  {"t": 11.0, "k": "taz2"}, {"t": 12.9, "k": "tino1"}, {"t": 14.8, "k": "dive"}, {"t": 16.4, "k": "map"},
+  {"t": 20.4, "k": "train"}, {"t": 23.0, "k": "cab"}, {"t": 25.0, "k": "taz3"}, {"t": 29.0, "k": "skout"}, {"t": 31.6, "k": "out"}
+ ],
+ "slap": 2.3, "honk": [21.4, 23.9], "slipper": 29.15, "fadeOut": 32.2,
+ "lines": [
+  {"who": "taz",   "file": "taz_1.mp3",   "src": 0.08, "d": 1.18, "t": 5.9,  "text": "Khalti, regarde !", "hl": ["regarde"]},
+  {"who": "taz",   "file": "taz_1.mp3",   "src": 1.74, "d": 0.54, "t": 7.7,  "text": "C'est vrai ça ?", "hl": ["vrai"]},
+  {"who": "nanna", "file": "nanna_1.mp3", "src": 0.16, "d": 1.74, "t": 8.95, "text": "J'étais là quand ça s'est passé, wlidi.", "hl": ["là", "wlidi."]},
+  {"who": "taz",   "file": "taz_1.mp3",   "src": 2.76, "d": 1.30, "t": 11.2, "text": "C'était y'a 27 ans !", "hl": ["27"]},
+  {"who": "tino",  "file": "tino_1.mp3",  "src": 0.0,  "d": 1.6,  "t": 13.05, "text": "Raconte-nous, Mma !", "hl": ["Mma"]},
+  {"who": "taz",   "file": "taz_1.mp3",   "src": 4.44, "d": 1.76, "t": 25.2, "text": "T'étais déjà là en 99 ?", "hl": ["99"]},
+  {"who": "taz",   "file": "taz_1.mp3",   "src": 6.58, "d": 1.44, "t": 27.25, "text": "T'étais déjà vieille !", "hl": ["vieille"], "red": true},
+  {"who": "nanna", "file": "nanna_1.mp3", "src": 2.80, "d": 0.72, "t": 29.3, "text": "Skout wlidi,", "hl": ["Skout"], "red": true},
+  {"who": "nanna", "file": "nanna_1.mp3", "src": 3.80, "d": 0.82, "t": 30.25, "text": "wella ma takoulch !", "hl": ["takoulch"], "red": true}
+ ]
+}
