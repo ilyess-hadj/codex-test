@@ -20,48 +20,38 @@ Sources (presse) : franceinfo (7/12/2026) · Ouest-France (7/12/2026) · Boursor
 3. On ne dit jamais « il a volé » ni « il n'a pas volé » : on dit **ce qui est prouvé et ce qui ne l'est pas**.
 4. **Pas de glorification de la violence** : la chute rappelle qu'on ne règle pas ça avec la main.
 
-## Script (~65 s)
-| # | Temps | Plan | Qui | Réplique / texte |
-|---|---|---|---|---|
-| 1 | 0–3 | Accroche presse (moteur code) : manchettes, la gifle en titre | — | Texte : « VOUS AVEZ VOLÉ MICHEL ROCARD ! » |
-| 2 | 3–6 | Revue de presse, surligneur sur « volé » | — | Texte : « ELLE EST PARTOUT. » · « IL L'A DIT. MAIS C'EST VRAI ? » |
-| 3 | 6–10 | Salon. Taz déboule, téléphone tendu vers la Nanna | TAZ | **T1** « Khalti, regarde ! Bolloré, il s'est fait gifler au tribunal ! » |
-| 4 | 10–14 | Gros plan Taz, téléphone | TAZ | **T2** « Le monsieur lui crie qu'il a volé Michel Rocard. C'est vrai, ça ? » |
-| 5 | 14–16 | Gros plan Nanna, verre de thé | NANNA | **N1** « J'étais là quand ça s'est passé, wlidi. » |
-| 6 | 16–18 | Gros plan Taz, sceptique | TAZ | **T3** « Mais Khalti, c'était y'a vingt-sept ans ! » |
-| 7 | 18–20 | Gros plan Tino, attendri | TINO | **TI1** « Raconte-nous, Mma. » |
-| 8 | 20–22 | Plongée dans l'œil → rêve | — | **RECONSTITUTION** |
-| 9 | 22–28 | 1999, bureau, carte de l'Afrique de l'Ouest, deux silhouettes de dos (BOSIO, ROCARD) | NANNA (off) | **N2** « En 99, un monsieur rêvait d'un train qui traverse le Niger, le Bénin, le Burkina. Son ami, c'était Michel Rocard. Moi, je servais le thé. » |
-| 10 | 28–30 | Retour salon | TAZ | **T4** « Attends… t'étais aussi là en 99 ?! » |
-| 11 | 30–32 | Nanna, claquette | NANNA | **N3** « Skout wlidi. » |
-| 12 | 32–40 | Rêve : la carte, les rails qui se dessinent puis s'arrêtent, billets qui s'envolent | NANNA (off) | **N4** « Mais le train coûtait des milliards, et personne n'a payé. Quinze ans plus tard, Bolloré lance son propre chantier. Sans eux. » |
-| 13 | 40–46 | Deux camps face à face (silhouettes), bulles-texte | NANNA (off) | **N5** « Bosio dit : on nous a volé le projet. Les pays disent : votre accord ne vous donnait pas l'exclusivité. Et depuis, procès sur procès. » |
-| 14 | 46–52 | Retour salon, la Nanna claque sa boîte | NANNA | **N6** « Volé ? C'est ce que dit Bosio. Mais aucun juge ne l'a dit. » → **tampon NON PROUVÉ** |
-| 15 | 52–56 | Gros plan Tino | TINO | **TI2** « Et la gifle, alors ? » |
-| 16 | 56–60 | Nanna | NANNA | **N7** « La gifle, il est reparti avec la police. On règle pas ça avec la main, wlidi. » |
-| 17 | 60–63 | Taz fixe la claquette | TAZ | **T5** « …Et la claquette ? » |
-| 18 | 63–65 | Nanna, grand sourire | NANNA | **N8** « La claquette, c'est l'éducation. » |
-| — | fin | Carton sources | — | Texte : sources + « Bolloré est jugé pour une autre affaire (Togo) : présumé innocent. » |
+## Script v2 — format « dossier » en 5 actes (~95 s)
+Structure proposée par l'auteur. La famille sert de fil rouge : la Nanna est le **témoin** de la dernière phrase.
+Ton : thriller documentaire. Comédie dosée (une interruption, la révélation finale). Étiquette **RECONSTITUTION** sur toutes les scènes rejouées.
 
-## Fiche d'enregistrement (ElevenLabs)
-Un fichier par réplique, nommé exactement comme ci-dessous. WAV (ou MP3 haute qualité), voix seule, sans musique ni effet, ~0,2 s de silence au début et à la fin.
+| Acte | Temps | Image | Son / voix | Texte à l'écran |
+|---|---|---|---|---|
+| **I — La gifle (2026)** | 0–7 | Hall du tribunal, petit matin. **Ombres** de foule sur un mur de verre. Deux silhouettes. Une main se lève. Éclair. Écran noir. | Brouhaha, pas, **claque sèche**, cris, coupure nette | « Paris. 7 décembre 2026. » puis, sur le noir : « Vous avez volé Michel Rocard ! » (source : franceinfo) |
+| Pont | 7–16 | Salon. Taz tend son téléphone | **T1** · **N1** · **TI1** | — |
+| (plongée) | 16–18 | Zoom dans l'œil de la Nanna → rêve | riser | — |
+| **II — Le projet (1999)** | 18–34 | Carte animée : Niger, pays **sans accès à la mer**. Des rails se dessinent jusqu'aux ports de l'Atlantique. Bureau 1999, silhouettes de dos. La Nanna sert le thé. | **N2** (off) · **T2** · **N3** | « 1999 » · « AFRICARAIL » |
+| **III — L'accusation** | 34–52 | Silhouette ROCARD (de dos). Billets qui ne viennent pas. Puis un autre chantier démarre (2014). | **N4** (off) | « Michel Rocard, président d'honneur » · « 2014 : début des travaux Cotonou–Niamey » |
+| **IV — Les intérêts** | 52–75 | Écran partagé en 3 : AFRICARAIL / LES ÉTATS / GROUPE BOLLORÉ. Chaque camp = sa version en texte sourcé. | **N5** (off) | Versions de chaque camp, en citations sourcées · tampon **NON PROUVÉ** |
+| **V — Le retour de l'histoire** | 75–92 | Retour aux ombres du tribunal, au ralenti. Dans la foule, une silhouette familière : **la Nanna**. | **N6** (off) | « Une enquête est ouverte pour violences. Comprendre n'est pas excuser. » |
+| Fin | 92–95 | Noir | **N7** (off) | « Certaines histoires ne disparaissent jamais. Elles attendent simplement leur prochain témoin. » · carton sources |
+
+### Garde-fous de ce format
+- **Acte I** : ombres et son uniquement, aucun visage, aucune figurine reconnaissable de Bolloré ou de Bosio. Pas d'effet comique sur la gifle.
+- **Acte IV** : chaque camp a **sa** version. Il manque encore celle du **groupe Bolloré** (à trouver avant publication ; à défaut : « Le groupe Bolloré n'a pas répondu / conteste », avec source). Sans elle, l'épisode n'est pas équilibré.
+- **Acte V** : la gifle « prend une autre dimension », mais ne devient **jamais** justifiée.
+
+## Fiche d'enregistrement v2 (ElevenLabs)
+Un fichier par réplique, nom exact, voix seule, WAV ou MP3 HQ, ~0,2 s de silence au début et à la fin. Aucune voix n'imite Bolloré, Bosio ou Rocard.
 
 | Fichier | Voix | Texte | Jeu |
 |---|---|---|---|
-| `ep02_T1` | TAZ | Khalti, regarde ! Bolloré, il s'est fait gifler au tribunal ! | Excité, essoufflé |
-| `ep02_T2` | TAZ | Le monsieur lui crie qu'il a volé Michel Rocard. C'est vrai, ça ? | Curieux, un peu complotiste |
-| `ep02_N1` | NANNA | J'étais là quand ça s'est passé, wlidi. | Calme, malicieuse, lente |
-| `ep02_T3` | TAZ | Mais Khalti, c'était y'a vingt-sept ans ! | Sceptique |
-| `ep02_TI1` | TINO | Raconte-nous, Mma. | Doux, attendri |
-| `ep02_N2` | NANNA | En 99, un monsieur rêvait d'un train qui traverse le Niger, le Bénin, le Burkina. Son ami, c'était Michel Rocard. Moi, je servais le thé. | Conteuse |
-| `ep02_T4` | TAZ | Attends… t'étais aussi là en 99 ?! | Choqué |
-| `ep02_N3` | NANNA | Skout wlidi. | Sec |
-| `ep02_N4` | NANNA | Mais le train coûtait des milliards, et personne n'a payé. Quinze ans plus tard, Bolloré lance son propre chantier. Sans eux. | Conteuse, grave sur « Sans eux » |
-| `ep02_N5` | NANNA | Bosio dit : on nous a volé le projet. Les pays disent : votre accord ne vous donnait pas l'exclusivité. Et depuis, procès sur procès. | Neutre, pèse les deux |
-| `ep02_N6` | NANNA | Volé ? C'est ce que dit Bosio. Mais aucun juge ne l'a dit. | Ferme |
-| `ep02_TI2` | TINO | Et la gifle, alors ? | Naïf |
-| `ep02_N7` | NANNA | La gifle, il est reparti avec la police. On règle pas ça avec la main, wlidi. | Sérieuse, maternelle |
-| `ep02_T5` | TAZ | …Et la claquette ? | Petite voix |
-| `ep02_N8` | NANNA | La claquette, c'est l'éducation. | Grand sourire |
-
-Interdit : voix qui imite Bolloré, Bosio ou Rocard.
+| `ep02_T1` | TAZ | Khalti, t'as vu ? Un monsieur a giflé Bolloré au tribunal. Il dit qu'il a volé Michel Rocard. C'est vrai ? | Excité puis curieux |
+| `ep02_N1` | NANNA | J'étais là, wlidi. | Lent, mystérieux |
+| `ep02_TI1` | TINO | Raconte-nous, Mma. | Doux |
+| `ep02_N2` | NANNA | En 99, un homme a un rêve : un train qui sort le Niger de sa prison de sable, jusqu'à la mer. Le Bénin, le Burkina, le Niger signent. Moi, je servais le thé. | Conteuse |
+| `ep02_T2` | TAZ | Attends… t'étais là en 99 ?! | Choqué |
+| `ep02_N3` | NANNA | Skout. | Sec |
+| `ep02_N4` | NANNA | Michel Rocard, l'ancien Premier ministre, s'engage. Mais le train coûte des milliards, et l'argent ne vient pas. En 2014, un autre chantier démarre. Celui du groupe Bolloré. Sans eux. | Grave |
+| `ep02_N5` | NANNA | Bosio dit : on nous a volé le projet. Les États disent : votre accord ne vous donnait pas l'exclusivité. Et la justice ? Elle n'a jamais dit qu'il y avait eu vol. | Neutre, pèse chaque camp |
+| `ep02_N6` | NANNA | Une gifle, ça dure une seconde. Cette histoire-là dure depuis vingt-sept ans. | Lente |
+| `ep02_N7` | NANNA | Certaines histoires ne disparaissent jamais. Elles attendent simplement leur prochain témoin. | Très lente, presque murmurée |
