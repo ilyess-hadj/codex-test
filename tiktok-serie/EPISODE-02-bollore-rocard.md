@@ -33,7 +33,7 @@ La Nanna est **dans chaque scène du flashback**, toujours aussi vieille (mêmes
 | 5 | 15–17 | Gros plan Taz, sceptique | TAZ | **T3** « Mais Khalti, c'était y'a vingt-sept ans ! » |
 | 6 | 17–19 | Gros plan Tino, attendri | TINO | **TI1** « Raconte-nous, Mma. » |
 | 7 | 19–21 | Zoom dans l'œil → rêve | — | RECONSTITUTION |
-| 8 | 21–30 | 1999 : carte, le Niger sans accès à la mer, les rails qui filent vers l'Atlantique. Bureau, silhouettes de dos. **La Nanna sert le thé.** | NANNA (off) | **N2** « En 99, un monsieur rêvait d'un train qui sort le Niger de sa prison de sable, jusqu'à la mer. Le Niger, le Bénin, le Burkina signent. Moi, je servais le thé. » |
+| 8 | 21–30 | 1999 : carte, le Niger sans accès à la mer, les rails qui filent vers l'Atlantique. Bureau, silhouettes de dos. **La Nanna sert le thé**, puis **c'est elle qui conduit le train** (casquette de conductrice, coup de klaxon). | NANNA (off) | **N2** « En 99, un monsieur rêvait d'un train qui sort le Niger de sa prison de sable, jusqu'à la mer. Le Niger, le Bénin, le Burkina signent. Moi, je servais le thé. » |
 | 9 | 30–32 | Arrêt sur image, retour salon | TAZ | **T4** « Attends… t'étais déjà là en 99 ?! Et t'étais déjà vieille ?! » |
 | 10 | 32–35 | Nanna, claquette | NANNA | **N3** « Skout wlidi. Tu me dis si ce que j'ai imaginé te plaît. » |
 | 11 | 35–45 | Rêve : silhouette ROCARD de dos, la Nanna lui tend un thé. Les billets ne viennent pas. Puis un autre chantier démarre (2014) — la Nanna en casque de chantier, thermos en main. | NANNA (off) | **N4** « Michel Rocard, l'ancien Premier ministre, s'engage. Mais le train coûte des milliards, et l'argent ne vient pas. En 2014, Bolloré lance son propre chantier. Sans eux. » |
@@ -69,3 +69,18 @@ Un fichier par réplique, nom exact, voix seule, WAV ou MP3 HQ, ~0,2 s de silenc
 | `ep02_T5` | TAZ | …Et la claquette ? | Petite voix |
 | `ep02_N8` | NANNA | La claquette, c'est l'éducation. | Grand sourire |
 | `ep02_N9` | NANNA | Certaines histoires ne disparaissent jamais. Elles attendent simplement leur prochain témoin. | Très lente, presque murmurée |
+
+## Prises reçues (7/12/2026) — `motion/assets/voices/ep02/` (hors git)
+Transcription automatique (Whisper small), à confirmer par l'auteur.
+| Fichier | Voix | Contenu | Couvre |
+|---|---|---|---|
+| `nanna_1.mp3` (4,8 s) | NANNA | « J'étais là quand ça s'est passé, wlidi. » · « Skout wlidi. » · 3ᵉ mot inaudible pour l'ASR (3,8–4,6 s) | N1, N3 (partiel) |
+| `nanna_2.mp3` (8,8 s) | NANNA | « Ya wlidi, certaines histoires, ça disparaît jamais. Jamais ! Ça attend seulement le prochain qui va venir raconter. » | N9 (version de l'auteur) |
+| `taz_1.mp3` (8,4 s) | TAZ | « Khalti, regarde ! » · « C'est vrai, ça ? » · « C'était y'a 27 ans. » · « T'étais déjà là en 99 ? » · « T'étais déjà vieille. » | T1 (court), T2 (court), T3, T4 |
+| `tino_1.mp3` (1,6 s) | TINO | « Raconte-nous ! » | TI1 |
+
+**Manque pour raconter l'histoire** : N2, N4, N5, N6 (la narration de la Nanna), N7, N8, TI2, T5.
+
+## Vidéo de la gifle (référence)
+`ref_gifle_CLPRESS.mp4` : images de l'agence **CLPRESS** (logo incrusté). Déroulé : poignée de main proposée (~2–3 s), gifle (~3–4 s), doigt pointé + « Vous avez volé Michel Rocard » (~6 s), police (~7 s).
+**Ne pas la diffuser telle quelle** (droits de l'agence, retrait / réclamation probable sur TikTok). Usage : référence pour la reconstitution en ombres (hall blanc, baies vitrées, manteaux noirs, robes d'avocats, policiers). Option : demander une licence à CLPRESS.

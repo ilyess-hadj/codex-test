@@ -4,3 +4,5 @@ frames/
 *.log
 assets/*.wav
 assets/*.mp3
+assets/voices/
+assets/*.mp4
