@@ -2,7 +2,7 @@
 
 ## Promesse
 Chaque épisode part d'une phrase qui circule (débat, interview, citation virale, titre de presse) et répond à une seule question : **il (elle) a vraiment dit ça ?**
-Réponse finale toujours tamponnée : **VRAI · FAUX · DÉFORMÉ · SORTI DU CONTEXTE**.
+Réponse finale toujours tamponnée : **VRAI · FAUX · DÉFORMÉ · SORTI DU CONTEXTE · NON PROUVÉ**.
 
 Ton : comédie de personnages + enquête sourcée. On rit des personnages, jamais des faits. Neutre politiquement : on vérifie, on ne milite pas.
 
