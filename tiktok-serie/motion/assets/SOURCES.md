@@ -18,3 +18,7 @@ Les récupérer de nouveau avec les mêmes identifiants, puis convertir en WAV 4
 | boom-*, whoosh-*, click-switch-01, horror-*, typewriter-* | bibliothèque vidIQ (`sound_effect_search`) | nom du fichier = soundEffectId |
 
 Avant publication : vérifier que la licence Epidemic Sound / vidIQ du compte couvre TikTok.
+
+## Épisode 02 (usage privé, projection entre amis)
+- `ref_gifle_CLPRESS.mp4` : vidéo de la gifle (CLPRESS), filigrane conservé. Extrait 1,5–9,9 s → `assets/gifle/` (hors git).
+- `assets/real/` (Epidemic Sound via Higgsfield, hors git) : « Trains, Steam, Train, Pass By, Desert, Close » · « Trains, Horn, Train Whistle, Old » · « Water, Wave, Ocean, Waves On Shore, Beach, Close » · « Swooshes, Whoosh, Organic, Wind, Strong ».

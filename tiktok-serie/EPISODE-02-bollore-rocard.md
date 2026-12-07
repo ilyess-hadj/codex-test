@@ -81,20 +81,18 @@ Transcription automatique (Whisper small), à confirmer par l'auteur.
 
 **Manque pour raconter l'histoire** : N2, N4, N5, N6 (la narration de la Nanna), N7, N8, TI2, T5.
 
-## Montage partie 1 (0–33 s, voix reçues) — `motion/ep02.html` + `ep02-events.json` + `ep02_mix.py`
+## Montage partie 1 v2 (0–38,3 s) — `motion/ep02.html` + `ep02-events.json` + `ep02_mix.py`
+Usage **privé** (vidéo montrée à des amis, pas publiée) : on utilise la vraie vidéo de la gifle, filigrane CLPRESS conservé, et plus d'étiquette « contenu IA ».
 | Temps | Plan | Son |
 |---|---|---|
-| 0–3,8 | Hall du tribunal en ombres anonymes, la main tendue, le geste, éclair avant contact, police | Air froid, pas, claque |
-| 3,8–5,6 | Carton noir : « Vous êtes un voleur, vous avez volé Michel Rocard ! » + sources | Boum, frappe machine |
-| 5,6–8,7 | Taz brandit son téléphone (appli inventée « ALERTE INFO ») | « Khalti, regarde ! » · « C'est vrai ça ? » |
-| 8,7–11 | Nanna, verre de thé, clin d'œil | « J'étais là quand ça s'est passé, wlidi. » |
-| 11–12,9 | Taz sceptique | « C'était y'a 27 ans ! » |
-| 12,9–14,8 | Tino | « Raconte-nous, Mma ! » |
-| 14,8–16,4 | Plongée dans l'œil de la Nanna | Whoosh, riser |
-| 16,4–20,4 | Carte 1999 : Niger sans mer, rail tracé jusqu'à Cotonou, petit train rose | *(place de N2)* |
-| 20,4–25 | Train dans le désert, Nanna conductrice, casquette, 2 coups de klaxon | Chug, klaxon |
-| 25–29 | Retour salon, Taz choqué | « T'étais déjà là en 99 ? » · « T'étais déjà vieille ! » |
-| 29–33 | Claquette | « Skout wlidi, wella ma takoulch ! » |
+| 0–6,9 | Vraie vidéo de la gifle (CLPRESS, extrait 1,5–8,4 s), sous-titre « Vous avez volé Michel Rocard ! » | Son d'origine nivelé |
+| 6,9–10 | La vidéo rétrécit dans le téléphone de Taz, au salon | Son passé « haut-parleur » · « Khalti, regarde ! » · « C'est vrai ça ? » |
+| 10–16,1 | Nanna, Taz, Tino | N1 · « C'était y'a 27 ans ! » · « Raconte-nous, Mma ! » |
+| 16,1–17,7 | Plongée dans l'œil de la Nanna | Whoosh, riser |
+| 17,7–25,7 | **1999 en diorama 3D** : chute à travers les nuages, « 1999 » qui s'écrase, le Niger qui surgit, dunes qui l'emmurent, rail posé traverse par traverse de Niamey à Cotonou, petit train de la Nanna, éclaboussure dans l'Atlantique, grue qui révèle toute la ligne | Vrai vent, vrai train à vapeur, vrai sifflet, vraies vagues |
+| 25,7–30,3 | Train dans le désert, Nanna conductrice | Vraie locomotive + vrai sifflet |
+| 30,3–34,3 | Taz choqué | « T'étais déjà là en 99 ? » · « T'étais déjà vieille ! » |
+| 34,3–38,3 | Claquette | « Skout wlidi, wella ma takoulch ! » |
 
 Quand N2 arrive : allonger la carte + le train à la durée de N2 (~10 s) et décaler la suite.
 

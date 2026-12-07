@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Sound for episode 02, part 1: recorded voices (ElevenLabs takes in assets/voices/ep02) + music bed + sfx.
+"""Sound for episode 02, part 1: the real courthouse footage, recorded voices (assets/voices/ep02), music bed,
+real recordings (assets/real: steam train, whistle, waves, wind) + sfx.
 usage: python3 ep02_mix.py out.wav [assets_dir]"""
 import json, os, subprocess, sys
 import numpy as np
@@ -64,62 +65,70 @@ voice = voice + (voice - lo) * 0.25
 mix += voice
 vact = np.convolve(np.abs(voice).mean(1) > 0.01, np.ones(int(0.25 * SR)) / int(0.25 * SR), 'same').clip(0, 1)
 
-# ---- music: enters with Taz, dream-filtered during the dive/1999, cut on « T'étais déjà vieille », back at the end ----
+# ---- the real courthouse footage: its own sound, leveled, ducked when Taz talks over the phone ----
+CL = EV['clip']
+raw = subprocess.run(['ffmpeg', '-v', 'quiet', '-ss', str(CL['src0']), '-t', str(CL['frames'] / CL['fps']), '-i', os.path.join(ASSETS, 'ref_gifle_CLPRESS.mp4'),
+                      '-af', 'highpass=f=90,acompressor=threshold=-30dB:ratio=3:attack=5:release=120,loudnorm=I=-18:TP=-2',
+                      '-f', 's16le', '-ac', '2', '-ar', str(SR), '-'], capture_output=True, check=True).stdout
+clip = np.frombuffer(raw, np.int16).reshape(-1, 2) / 32768.0
+clipbus = np.zeros((N, 2)); n = min(len(clip), N); clipbus[:n] = clip[:n]
+pa, pb = CL['pull']
+phone = sosfilt(butter(2, [500, 3500], 'band', fs=SR, output='sos'), clipbus, axis=0) * 1.6   # heard through the phone speaker
+cw = ramp(pa, pb)
+clipbus = clipbus * (1 - cw)[:, None] + phone * (cw * (1 - 0.6 * vact))[:, None] * 0.6
+clipbus *= (1 - ramp(9.6, 10.0))[:, None]
+mix += clipbus * 0.85
+place('boom-cinematic-impact-01.wav', 0.0, -14, align='peak')   # cold open hit
+
+# ---- music: enters on the phone, dream-filtered during the dive/1999, cut on « T'étais déjà là », back at the end ----
 m = load('music.wav')[int(6.2 * SR):]
-start = 5.6; s = int(start * SR)
+start = 6.9; s = int(start * SR)
 bed = np.zeros((N, 2)); seg = m[: N - s]; bed[s:s + len(seg)] = seg
 dreamy = sosfilt(butter(4, 900, 'low', fs=SR, output='sos'), bed, axis=0)
 d = int(0.27 * SR); echo = dreamy.copy(); echo[d:] += dreamy[:-d] * 0.45; echo[2 * d:] += dreamy[:-2 * d] * 0.2
-dw = ramp(14.8, 16.4) * (T < 25.0)
-on = ramp(5.6, 5.9) * ((T < 25.0) + (T >= 31.0) * ramp(31.0, 31.6)) * (1 - ramp(EV['fadeOut'], EV['end']))
+dw = ramp(16.1, 17.7) * (T < 30.3)
+on = ramp(6.9, 7.4) * ((T < 30.3) + (T >= 36.4) * ramp(36.4, 37.0)) * (1 - ramp(EV['fadeOut'], EV['end']))
+on *= 1 - 0.45 * band(25.7, 30.3, 0.3)   # make room for the real train
 duck = 1 - 0.55 * vact
 bedmix = (bed * (1 - dw)[:, None] + echo * dw[:, None] * 1.4) * (on * duck)[:, None]
-mix += bedmix * 10 ** (-8 / 20)
-
-# ---- tribunal: cold hall air, footsteps, the slap, the quote card ----
-rng = np.random.default_rng(7)
-air = sosfilt(butter(2, [300, 2500], 'band', fs=SR, output='sos'), rng.standard_normal((N, 2)), axis=0)
-mix += air * 0.04 * band(0.0, 3.8, 0.3)[:, None]
-for k in range(8):  # footsteps of the arriving man
-    place('click-switch-01.wav', 0.15 + k * 0.19, -22)
-place('whoosh-short-mid-01.wav', EV['slap'] - 0.14, -8)
-place('slap_hard.wav', EV['slap'], -2, align='peak')
-place('boom-punch-01.wav', EV['slap'], -10, align='peak')
-place('whoosh-med-low-01.wav', 3.2, -14)  # police rush
-place('boom-dramatic-reveal-01.wav', 3.8, -9, align='peak')
-for k in range(14): place('typewriter-single-key-01.wav', 3.95 + k * 0.068, -16)
+mix += bedmix * 10 ** (-9 / 20)
 
 # ---- salon cuts ----
-for c in (5.6, 8.7, 11.0, 12.9):
+for c in (10.0, 12.3, 14.2):
     place('whoosh-short-mid-01.wav', c - 0.12, -16)
-place('click-switch-01.wav', 6.6, -10)  # headline pops
+place('whoosh-med-mid-01.wav', 6.75, -12)   # the footage shrinks into the phone
 # dive into her head → 1999
-place('whoosh-long-low-01.wav', 14.8, -7)
-place('riser_hit.wav', 16.4, -8, align='peak')
-place('boom-dramatic-reveal-01.wav', 16.4, -13, align='peak')
-place('pen_circle.wav', 17.6, -12)  # the rail being drawn
+place('whoosh-long-low-01.wav', 16.1, -7)
+place('riser_hit.wav', 17.7, -9, align='peak')
 
-# ---- the train: synthetic chug + horn ----
-def chug(t0, t1, rate=3.2, db=-18):
-    a, b = int(t0 * SR), int(t1 * SR); n = b - a; tt = np.arange(n) / SR
-    noise = sosfilt(butter(2, [150, 1200], 'band', fs=SR, output='sos'), rng.standard_normal(n))
-    env = (np.abs(np.sin(np.pi * rate * tt)) ** 6)
-    sig = noise * env * 10 ** (db / 20) * 4
-    mix[a:b] += np.stack([sig, sig], 1) * (np.minimum(1, tt / 0.4) * np.minimum(1, (n - np.arange(n)) / (0.4 * SR)))[:, None]
-def horn(t0, dur=0.75, db=-13):
-    n = int(dur * SR); tt = np.arange(n) / SR
-    sig = sum(np.sign(np.sin(2 * np.pi * f * tt)) * 0.3 + np.sin(2 * np.pi * f * tt) for f in (311.0, 392.0, 466.0)) / 3
-    sig = sosfilt(butter(2, 2200, 'low', fs=SR, output='sos'), sig)
-    env = np.minimum(1, tt / 0.03) * np.minimum(1, (dur - tt) / 0.12)
-    put(mix, np.stack([sig * env, sig * env], 1), t0, db, fo=0.0)
-chug(17.6, 19.8, 3.0, -24)
-chug(20.4, 25.0, 3.4, -21)
-for h in EV['honk']: horn(h)
-place('passby.wav', 20.6, -12)
+# ---- 1999, the paper diorama (real wind, real waves, real steam train) ----
+M0 = EV['map0']
+def real(name, t, db, src=0.0, dur=None, fi=0.2, fo=0.4, lp=None):
+    x = load('real/' + name)[int(src * SR):]
+    if dur: x = x[:int(dur * SR)]
+    if lp: x = sosfilt(butter(2, lp, 'low', fs=SR, output='sos'), x, axis=0)
+    put(mix, x, t, db, fo=fo, fi=fi)
+real('wind.mp3', M0 - 0.4, -6, src=1.4, dur=2.2, fi=0.3, fo=0.8)                 # falling through the clouds
+place('stamp.wav', M0 + 0.95, -4, align='peak'); place('boom-rock-impact-01.wav', M0 + 0.95, -9, align='peak')   # 1999 slams
+place('boom-metal-impact-01.wav', M0 + 1.6, -10, align='peak'); place('boom-wood-thud-01.wav', M0 + 1.6, -6, align='peak')  # Niger rises
+real('wind.mp3', M0 + 1.9, -16, src=6.2, dur=2.0, fi=0.3, fo=0.6)               # sand walls
+for k in range(8): place('whoosh-short-low-01.wav', M0 + 2.0 + k * 0.11, -24)
+place('pen_circle.wav', M0 + 2.1, -16)
+real('wind.mp3', M0 + 3.2, -9, src=6.6, dur=1.6, fi=0.1, fo=0.6)                # swoop down behind the train
+real('train_desert.mp3', M0 + 3.3, -2, src=10.0, dur=3.4, fi=0.5, fo=0.3, lp=2500)  # the little train, chugging
+real('whistle.mp3', M0 + 3.5, -9, dur=1.4, fo=0.3)
+for k in range(28): place('typewriter-single-key-01.wav', M0 + 3.3 + k * 0.11, -24)   # sleepers clicking in
+real('waves.mp3', M0 + 6.2, -3, src=2.6, dur=2.4, fi=0.05, fo=0.8)               # reaching the Atlantic
+place('boom-dramatic-reveal-01.wav', M0 + 6.45, -12, align='peak')
+real('wind.mp3', 25.2, -12, src=1.6, dur=0.9, fi=0.05, fo=0.3)                   # whip to the train
+
+# ---- the train in the desert: the real locomotive + whistle ----
+real('train_desert.mp3', 25.55, 2, src=13.0, dur=4.9, fi=0.15, fo=0.4)
+for h in EV['honk']: real('whistle.mp3', h - 0.05, -4, dur=1.5, fi=0.01, fo=0.25)
 
 # ---- back to the salon: the record stops, then the slipper ----
-place('slap_hard.wav', 25.0, -10, src=0.03, dur=0.35)
-place('swish.wav', 24.92, -9)
+place('slap_hard.wav', 30.3, -10, src=0.03, dur=0.35)
+place('swish.wav', 30.22, -9)
 place('swish.wav', EV['slipper'] - 0.1, -3)
 place('boom-wood-thud-01.wav', EV['slipper'] + 0.12, -5, align='peak')
 place('slap_hard.wav', EV['slipper'] + 0.12, -10, src=0.03, dur=0.3)
