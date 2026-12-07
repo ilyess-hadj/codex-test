@@ -33,7 +33,7 @@ La Nanna est **dans chaque scène du flashback**, toujours aussi vieille (mêmes
 | 5 | 15–17 | Gros plan Taz, sceptique | TAZ | **T3** « Mais Khalti, c'était y'a vingt-sept ans ! » |
 | 6 | 17–19 | Gros plan Tino, attendri | TINO | **TI1** « Raconte-nous, Mma. » |
 | 7 | 19–21 | Zoom dans l'œil → rêve | — | RECONSTITUTION |
-| 8 | 21–30 | 1999 : carte, le Niger sans accès à la mer, les rails qui filent vers l'Atlantique. Bureau, silhouettes de dos. **La Nanna sert le thé**, puis **c'est elle qui conduit le train** (casquette de conductrice, coup de klaxon). | NANNA (off) | **N2** « En 99, un monsieur rêvait d'un train qui sort le Niger de sa prison de sable, jusqu'à la mer. Le Niger, le Bénin, le Burkina signent. Moi, je servais le thé. » |
+| 8 | 21–30 | 1999 : carte, le Niger sans accès à la mer, les rails qui filent vers l'Atlantique. Bureau, silhouettes de dos. **La Nanna sert le thé**, puis **c'est elle qui conduit le train** (casquette de conductrice, coup de klaxon). | NANNA (off) | **N2** « En 99, un monsieur rêvait d'un train qui sort le Niger de sa prison de sable, jusqu'à la mer. Le Niger, le Bénin, le Burkina signent. Moi, je conduisais le train. » |
 | 9 | 30–32 | Arrêt sur image, retour salon | TAZ | **T4** « Attends… t'étais déjà là en 99 ?! Et t'étais déjà vieille ?! » |
 | 10 | 32–35 | Nanna, claquette | NANNA | **N3** « Skout wlidi, wella ma takoulch ! » (tais-toi, sinon tu manges pas) |
 | 11 | 35–45 | Rêve : silhouette ROCARD de dos, la Nanna lui tend un thé. Les billets ne viennent pas. Puis un autre chantier démarre (2014) — la Nanna en casque de chantier, thermos en main. | NANNA (off) | **N4** « Michel Rocard, l'ancien Premier ministre, s'engage. Mais le train coûte des milliards, et l'argent ne vient pas. En 2014, Bolloré lance son propre chantier. Sans eux. » |
@@ -58,7 +58,7 @@ Un fichier par réplique, nom exact, voix seule, WAV ou MP3 HQ, ~0,2 s de silenc
 | `ep02_N1` | NANNA | J'étais là quand ça s'est passé, wlidi. | Lente, malicieuse |
 | `ep02_T3` | TAZ | Mais Khalti, c'était y'a vingt-sept ans ! | Sceptique |
 | `ep02_TI1` | TINO | Raconte-nous, Mma. | Doux |
-| `ep02_N2` | NANNA | En 99, un monsieur rêvait d'un train qui sort le Niger de sa prison de sable, jusqu'à la mer. Le Niger, le Bénin, le Burkina signent. Moi, je servais le thé. | Conteuse |
+| `ep02_N2` | NANNA | En 99, un monsieur rêvait d'un train qui sort le Niger de sa prison de sable, jusqu'à la mer. Le Niger, le Bénin, le Burkina signent. Moi, je conduisais le train. | Conteuse, fière sur la fin |
 | `ep02_T4` | TAZ | Attends… t'étais déjà là en 99 ?! Et t'étais déjà vieille ?! | Choqué |
 | `ep02_N3` | NANNA | Skout wlidi. Tu me dis si ce que j'ai imaginé te plaît. | Sec, puis tout doux |
 | `ep02_N4` | NANNA | Michel Rocard, l'ancien Premier ministre, s'engage. Mais le train coûte des milliards, et l'argent ne vient pas. En 2014, Bolloré lance son propre chantier. Sans eux. | Grave sur « Sans eux » |

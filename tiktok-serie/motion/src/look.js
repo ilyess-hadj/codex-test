@@ -119,5 +119,5 @@ export function makeLook(renderer, scene, camera, W, H) {
   const bloom = new UnrealBloomPass(new THREE.Vector2(W, H), 0.55, 0.65, 0.82); comp.addPass(bloom);
   comp.addPass(new OutputPass());
   const grade = new ShaderPass(GRADE); grade.uniforms.res.value.set(W, H); comp.addPass(grade);
-  return { comp, bloom, grade, render(t, opt = {}) { grade.uniforms.time.value = t; grade.uniforms.dream.value = opt.dream || 0; grade.uniforms.flash.value = opt.flash || 0; comp.render(); } };
+  return { comp, bloom, grade, render(t, opt = {}) { grade.uniforms.time.value = t; grade.uniforms.dream.value = opt.dream || 0; grade.uniforms.flash.value = opt.flash || 0; grade.uniforms.highTint.value.set(opt.highTint || '#ffb36b'); comp.render(); } };
 }
