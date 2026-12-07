@@ -110,7 +110,7 @@ export function buildFlashback(scene) {
   const tw = new THREE.Group(); tw.position.set(0.6, 2.2, -1.1); F.add(tw);
   mesh(rbox(1.3, 0.35, 0.9, 0.1), M('#1a1a1a', 0.4), 0, 0.18, 0, tw);
   mesh(new THREE.CylinderGeometry(0.1, 0.1, 1.5, 16).rotateZ(Math.PI / 2), M('#111'), 0, 0.45, -0.25, tw);
-  mesh(rbox(0.9, 0.8, 0.02, 0.01), M('#f3ead8'), 0, 0.82, -0.3, tw).rotation.x = -0.2;
+  mesh(rbox(0.9, 0.8, 0.02, 0.01), M('#bfb194'), 0, 0.82, -0.3, tw).rotation.x = -0.2;
   for (let i = 0; i < 24; i++) mesh(new THREE.CylinderGeometry(0.035, 0.035, 0.05, 8), M('#e8e0d0'), -0.5 + (i % 8) * 0.14, 0.38, 0.12 + Math.floor(i / 8) * 0.1, tw);
   // the writer, from behind: trench coat, hat — anonymous silhouette
   const wr = new THREE.Group(); wr.position.set(0.6, 0, 0.6); F.add(wr);

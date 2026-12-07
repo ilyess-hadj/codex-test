@@ -59,3 +59,8 @@ Journaux = noms inventés (aucun logo réel). Source réelle affichée sur la fi
 - `src/look.js` : toon + contours + post (bloom, streak, halftone, grade, mode rêve).
 - `src/salon.js` : salon de nuit + coin flashback 1944.
 - `style.html` / `src/style.js` : 3 style frames. `PAGE=style.html EVENTS=style-events.json node render.js <out> 0 2`
+
+## Scène-signature (LANTERNE, 16,5 s)
+- `scene.html` + `src/scene.js` + `scene-events.json` : « J'étais là, wlidi » → plongée rêve → reconstitution 1944 → « t'étais aussi vieille ?! » → « Skout wlidi » (claquette) → retour rêve.
+- `scene_mix.py` : musique sèche au salon, filtrée + écho dans le rêve, silence comique sur l'interruption, SFX.
+  `PAGE=scene.html EVENTS=scene-events.json node render.js <out>` puis `python3 scene_mix.py out.wav`.

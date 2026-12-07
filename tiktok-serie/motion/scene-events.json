@@ -1,0 +1,37 @@
+{
+ "fps": 60,
+ "end": 16.5,
+ "shots": [
+  {"t": 0.0, "k": "s1"}, {"t": 2.4, "k": "taz1"}, {"t": 4.4, "k": "tino1"}, {"t": 6.0, "k": "dive"},
+  {"t": 7.6, "k": "fb1"}, {"t": 10.4, "k": "taz2"}, {"t": 12.4, "k": "skout"}, {"t": 15.2, "k": "fb2"}
+ ],
+ "dive": [6.0, 7.6],
+ "typing": [8.0, 10.2],
+ "slipper": 12.55,
+ "sweet": 13.5,
+ "fadeOut": 16.0,
+ "words": [
+  {"who": "nanna", "w": "J'étais", "t": 0.55, "d": 0.3},
+  {"who": "nanna", "w": "là,", "t": 0.9, "d": 0.3},
+  {"who": "nanna", "w": "wlidi.", "t": 1.35, "d": 0.5, "hl": true},
+  {"who": "taz", "w": "Mais", "t": 2.6, "d": 0.18},
+  {"who": "taz", "w": "Khalti,", "t": 2.8, "d": 0.32},
+  {"who": "taz", "w": "c'était", "t": 3.2, "d": 0.2},
+  {"who": "taz", "w": "y'a", "t": 3.42, "d": 0.14},
+  {"who": "taz", "w": "82 ans !", "t": 3.6, "d": 0.6, "hl": true},
+  {"who": "tino", "w": "Raconte-nous,", "t": 4.6, "d": 0.5},
+  {"who": "tino", "w": "Mma.", "t": 5.2, "d": 0.5, "hl": true},
+  {"who": "taz", "w": "Wow,", "t": 10.55, "d": 0.25},
+  {"who": "taz", "w": "t'étais", "t": 10.85, "d": 0.22},
+  {"who": "taz", "w": "aussi", "t": 11.1, "d": 0.2},
+  {"who": "taz", "w": "vieille", "t": 11.32, "d": 0.3, "hl": true},
+  {"who": "taz", "w": "même", "t": 11.65, "d": 0.16},
+  {"who": "taz", "w": "dans le passé ?!", "t": 11.83, "d": 0.5},
+  {"who": "nanna", "w": "Skout", "t": 12.6, "d": 0.35, "hl": "red"},
+  {"who": "nanna", "w": "wlidi.", "t": 13.0, "d": 0.35},
+  {"who": "nanna", "w": "Tu me dis", "t": 13.55, "d": 0.35},
+  {"who": "nanna", "w": "si ce que", "t": 13.95, "d": 0.3},
+  {"who": "nanna", "w": "j'ai imaginé", "t": 14.3, "d": 0.4},
+  {"who": "nanna", "w": "te plaît.", "t": 14.75, "d": 0.4, "hl": true}
+ ]
+}
