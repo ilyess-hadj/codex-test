@@ -20,38 +20,52 @@ Sources (presse) : franceinfo (7/12/2026) · Ouest-France (7/12/2026) · Boursor
 3. On ne dit jamais « il a volé » ni « il n'a pas volé » : on dit **ce qui est prouvé et ce qui ne l'est pas**.
 4. **Pas de glorification de la violence** : la chute rappelle qu'on ne règle pas ça avec la main.
 
-## Script v2 — format « dossier » en 5 actes (~95 s)
-Structure proposée par l'auteur. La famille sert de fil rouge : la Nanna est le **témoin** de la dernière phrase.
-Ton : thriller documentaire. Comédie dosée (une interruption, la révélation finale). Étiquette **RECONSTITUTION** sur toutes les scènes rejouées.
+## Script v3 — famille du début à la fin, déroulé chronologique (~90 s)
+Pas d'actes affichés. L'histoire suit l'ordre : la gifle → le projet → Rocard et le conflit → les versions de chacun → retour en 2026.
+La Nanna est **dans chaque scène du flashback**, toujours aussi vieille (mêmes gags). Étiquette **RECONSTITUTION** pendant tout le flashback.
 
-| Acte | Temps | Image | Son / voix | Texte à l'écran |
+| # | Temps | Image | Qui | Réplique / texte |
 |---|---|---|---|---|
-| **I — La gifle (2026)** | 0–7 | Hall du tribunal, petit matin. **Ombres** de foule sur un mur de verre. Deux silhouettes. Une main se lève. Éclair. Écran noir. | Brouhaha, pas, **claque sèche**, cris, coupure nette | « Paris. 7 décembre 2026. » puis, sur le noir : « Vous avez volé Michel Rocard ! » (source : franceinfo) |
-| Pont | 7–16 | Salon. Taz tend son téléphone | **T1** · **N1** · **TI1** | — |
-| (plongée) | 16–18 | Zoom dans l'œil de la Nanna → rêve | riser | — |
-| **II — Le projet (1999)** | 18–34 | Carte animée : Niger, pays **sans accès à la mer**. Des rails se dessinent jusqu'aux ports de l'Atlantique. Bureau 1999, silhouettes de dos. La Nanna sert le thé. | **N2** (off) · **T2** · **N3** | « 1999 » · « AFRICARAIL » |
-| **III — L'accusation** | 34–52 | Silhouette ROCARD (de dos). Billets qui ne viennent pas. Puis un autre chantier démarre (2014). | **N4** (off) | « Michel Rocard, président d'honneur » · « 2014 : début des travaux Cotonou–Niamey » |
-| **IV — Les intérêts** | 52–75 | Écran partagé en 3 : AFRICARAIL / LES ÉTATS / GROUPE BOLLORÉ. Chaque camp = sa version en texte sourcé. | **N5** (off) | Versions de chaque camp, en citations sourcées · tampon **NON PROUVÉ** |
-| **V — Le retour de l'histoire** | 75–92 | Retour aux ombres du tribunal, au ralenti. Dans la foule, une silhouette familière : **la Nanna**. | **N6** (off) | « Une enquête est ouverte pour violences. Comprendre n'est pas excuser. » |
-| Fin | 92–95 | Noir | **N7** (off) | « Certaines histoires ne disparaissent jamais. Elles attendent simplement leur prochain témoin. » · carton sources |
+| 1 | 0–6 | Ombres de foule sur le mur de verre du tribunal. Une main se lève. Claque. Éclair. Noir. | — | « Paris, 7 décembre 2026. » puis sur le noir : « Vous avez volé Michel Rocard ! » (source) |
+| 2 | 6–9 | Salon. Taz déboule, téléphone tendu | TAZ | **T1** « Khalti, regarde ! Bolloré, il s'est fait gifler au tribunal ! » |
+| 3 | 9–13 | Gros plan Taz | TAZ | **T2** « Le monsieur lui crie qu'il a volé Michel Rocard. C'est vrai, ça ? » |
+| 4 | 13–15 | Gros plan Nanna, verre de thé | NANNA | **N1** « J'étais là quand ça s'est passé, wlidi. » |
+| 5 | 15–17 | Gros plan Taz, sceptique | TAZ | **T3** « Mais Khalti, c'était y'a vingt-sept ans ! » |
+| 6 | 17–19 | Gros plan Tino, attendri | TINO | **TI1** « Raconte-nous, Mma. » |
+| 7 | 19–21 | Zoom dans l'œil → rêve | — | RECONSTITUTION |
+| 8 | 21–30 | 1999 : carte, le Niger sans accès à la mer, les rails qui filent vers l'Atlantique. Bureau, silhouettes de dos. **La Nanna sert le thé.** | NANNA (off) | **N2** « En 99, un monsieur rêvait d'un train qui sort le Niger de sa prison de sable, jusqu'à la mer. Le Niger, le Bénin, le Burkina signent. Moi, je servais le thé. » |
+| 9 | 30–32 | Arrêt sur image, retour salon | TAZ | **T4** « Attends… t'étais déjà là en 99 ?! Et t'étais déjà vieille ?! » |
+| 10 | 32–35 | Nanna, claquette | NANNA | **N3** « Skout wlidi. Tu me dis si ce que j'ai imaginé te plaît. » |
+| 11 | 35–45 | Rêve : silhouette ROCARD de dos, la Nanna lui tend un thé. Les billets ne viennent pas. Puis un autre chantier démarre (2014) — la Nanna en casque de chantier, thermos en main. | NANNA (off) | **N4** « Michel Rocard, l'ancien Premier ministre, s'engage. Mais le train coûte des milliards, et l'argent ne vient pas. En 2014, Bolloré lance son propre chantier. Sans eux. » |
+| 12 | 45–55 | Deux camps face à face (silhouettes), la Nanna au milieu, verre de thé dans chaque main | NANNA (off) | **N5** « Bosio dit : on nous a volé le projet. Les pays disent : votre accord ne vous donnait pas l'exclusivité. Et depuis, procès sur procès. » + version du groupe Bolloré en texte (à trouver) |
+| 13 | 55–60 | Retour salon, elle claque sa boîte | NANNA | **N6** « Volé ? C'est ce que dit Bosio. Mais aucun juge ne l'a dit. » → tampon **NON PROUVÉ** |
+| 14 | 60–62 | Gros plan Tino | TINO | **TI2** « Et la gifle, alors ? » |
+| 15 | 62–66 | Nanna | NANNA | **N7** « La gifle, il est reparti avec la police. On règle pas ça avec la main, wlidi. » |
+| 16 | 66–68 | Taz fixe la claquette | TAZ | **T5** « …Et la claquette ? » |
+| 17 | 68–70 | Nanna, grand sourire | NANNA | **N8** « La claquette, c'est l'éducation. » |
+| 18 | 70–82 | Retour aux ombres du tribunal, ralenti. Dans la foule, une petite silhouette en hijab : **la Nanna**. | NANNA (off) | **N9** « Certaines histoires ne disparaissent jamais. Elles attendent simplement leur prochain témoin. » |
+| 19 | 82–88 | Carton | — | Sources · « Une enquête est ouverte pour violences. » · « Bolloré est jugé pour une autre affaire (Togo) : présumé innocent. » |
 
-### Garde-fous de ce format
-- **Acte I** : ombres et son uniquement, aucun visage, aucune figurine reconnaissable de Bolloré ou de Bosio. Pas d'effet comique sur la gifle.
-- **Acte IV** : chaque camp a **sa** version. Il manque encore celle du **groupe Bolloré** (à trouver avant publication ; à défaut : « Le groupe Bolloré n'a pas répondu / conteste », avec source). Sans elle, l'épisode n'est pas équilibré.
-- **Acte V** : la gifle « prend une autre dimension », mais ne devient **jamais** justifiée.
+Garde-fous : Bolloré, Bosio, Rocard = silhouettes sans réplique ; pas de figurine reconnaissable pendant la gifle ; la gifle n'est jamais présentée comme justifiée.
 
-## Fiche d'enregistrement v2 (ElevenLabs)
+## Fiche d'enregistrement v3 (ElevenLabs)
 Un fichier par réplique, nom exact, voix seule, WAV ou MP3 HQ, ~0,2 s de silence au début et à la fin. Aucune voix n'imite Bolloré, Bosio ou Rocard.
 
 | Fichier | Voix | Texte | Jeu |
 |---|---|---|---|
-| `ep02_T1` | TAZ | Khalti, t'as vu ? Un monsieur a giflé Bolloré au tribunal. Il dit qu'il a volé Michel Rocard. C'est vrai ? | Excité puis curieux |
-| `ep02_N1` | NANNA | J'étais là, wlidi. | Lent, mystérieux |
+| `ep02_T1` | TAZ | Khalti, regarde ! Bolloré, il s'est fait gifler au tribunal ! | Excité, essoufflé |
+| `ep02_T2` | TAZ | Le monsieur lui crie qu'il a volé Michel Rocard. C'est vrai, ça ? | Curieux |
+| `ep02_N1` | NANNA | J'étais là quand ça s'est passé, wlidi. | Lente, malicieuse |
+| `ep02_T3` | TAZ | Mais Khalti, c'était y'a vingt-sept ans ! | Sceptique |
 | `ep02_TI1` | TINO | Raconte-nous, Mma. | Doux |
-| `ep02_N2` | NANNA | En 99, un homme a un rêve : un train qui sort le Niger de sa prison de sable, jusqu'à la mer. Le Bénin, le Burkina, le Niger signent. Moi, je servais le thé. | Conteuse |
-| `ep02_T2` | TAZ | Attends… t'étais là en 99 ?! | Choqué |
-| `ep02_N3` | NANNA | Skout. | Sec |
-| `ep02_N4` | NANNA | Michel Rocard, l'ancien Premier ministre, s'engage. Mais le train coûte des milliards, et l'argent ne vient pas. En 2014, un autre chantier démarre. Celui du groupe Bolloré. Sans eux. | Grave |
-| `ep02_N5` | NANNA | Bosio dit : on nous a volé le projet. Les États disent : votre accord ne vous donnait pas l'exclusivité. Et la justice ? Elle n'a jamais dit qu'il y avait eu vol. | Neutre, pèse chaque camp |
-| `ep02_N6` | NANNA | Une gifle, ça dure une seconde. Cette histoire-là dure depuis vingt-sept ans. | Lente |
-| `ep02_N7` | NANNA | Certaines histoires ne disparaissent jamais. Elles attendent simplement leur prochain témoin. | Très lente, presque murmurée |
+| `ep02_N2` | NANNA | En 99, un monsieur rêvait d'un train qui sort le Niger de sa prison de sable, jusqu'à la mer. Le Niger, le Bénin, le Burkina signent. Moi, je servais le thé. | Conteuse |
+| `ep02_T4` | TAZ | Attends… t'étais déjà là en 99 ?! Et t'étais déjà vieille ?! | Choqué |
+| `ep02_N3` | NANNA | Skout wlidi. Tu me dis si ce que j'ai imaginé te plaît. | Sec, puis tout doux |
+| `ep02_N4` | NANNA | Michel Rocard, l'ancien Premier ministre, s'engage. Mais le train coûte des milliards, et l'argent ne vient pas. En 2014, Bolloré lance son propre chantier. Sans eux. | Grave sur « Sans eux » |
+| `ep02_N5` | NANNA | Bosio dit : on nous a volé le projet. Les pays disent : votre accord ne vous donnait pas l'exclusivité. Et depuis, procès sur procès. | Neutre |
+| `ep02_N6` | NANNA | Volé ? C'est ce que dit Bosio. Mais aucun juge ne l'a dit. | Ferme |
+| `ep02_TI2` | TINO | Et la gifle, alors ? | Naïf |
+| `ep02_N7` | NANNA | La gifle, il est reparti avec la police. On règle pas ça avec la main, wlidi. | Maternelle, sérieuse |
+| `ep02_T5` | TAZ | …Et la claquette ? | Petite voix |
+| `ep02_N8` | NANNA | La claquette, c'est l'éducation. | Grand sourire |
+| `ep02_N9` | NANNA | Certaines histoires ne disparaissent jamais. Elles attendent simplement leur prochain témoin. | Très lente, presque murmurée |
