@@ -251,7 +251,7 @@ window.renderAt = function renderAt(t) {
   animate(t, s);
   const c = cameraAt(t, s);
   camera.position.copy(c.p); camera.fov = c.fov; camera.lookAt(c.l); camera.updateProjectionMatrix();
-  if (s.k === 'map') faceSigns(map, camera.position);
+  if (s.k === 'map') { faceSigns(map, camera.position); for (const q of map.puffs) { const w = new THREE.Vector3(); q.getWorldPosition(w); if (w.distanceTo(camera.position) < 3.2) q.visible = false; } }
   scene.updateMatrixWorld(true);
   look.render(t, { dream: dreamAt(t, s), flash: flashAt(t, s) });
   drawOverlay(t, s);
