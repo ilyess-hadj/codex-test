@@ -152,7 +152,7 @@ export function animMap(S, u) { // u = seconds since the map shot began
   // the little train just behind the railhead
   const tu = clamp(rail - 0.035, 0, 1); const p = S.curve.getPointAt(tu), tg = S.curve.getTangentAt(tu);
   S.train.visible = u > K.railA + 0.25; S.train.position.copy(p).add(new THREE.Vector3(0, 0.12, 0)); S.train.rotation.y = Math.atan2(tg.x, tg.z);
-  S.puffs.forEach((q, i) => { const a = ((u * 1.6 + i / S.puffs.length) % 1); q.visible = S.train.visible; q.position.copy(S.train.position).add(new THREE.Vector3(tg.x * 0.38, 0.85 + a * 0.9, tg.z * 0.38)).add(new THREE.Vector3(-tg.x + 0.4, 0, -tg.z).multiplyScalar(a * 2.6)); q.scale.setScalar(0.35 + a * 1.3); });
+  S.puffs.forEach((q, i) => { const a = ((u * 1.6 + i / S.puffs.length) % 1); q.visible = S.train.visible; q.position.copy(S.train.position).add(new THREE.Vector3(tg.x * 0.38, 0.85 + a * 0.9, tg.z * 0.38)).add(new THREE.Vector3(-0.9 - tg.x * 0.6, 0, -tg.z * 0.6).multiplyScalar(a * 1.6)); q.scale.setScalar(0.35 + a * 1.3); });
   // splash at Cotonou
   const c = S.curve.getPointAt(1);
   for (const s of S.spray) { const a = u - K.splash; if (a < 0 || a > 1.4) { s.position.y = -5; continue; } s.position.set(c.x + s.userData.v.x * a, 0.1 + s.userData.v.y * a - 5 * a * a, c.z + s.userData.v.z * a); if (s.position.y < 0) s.position.y = -5; }
