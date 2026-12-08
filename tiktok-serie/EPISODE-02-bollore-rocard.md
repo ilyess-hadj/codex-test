@@ -79,22 +79,36 @@ Transcription automatique (Whisper small), à confirmer par l'auteur.
 | `taz_1.mp3` (8,4 s) | TAZ | « Khalti, regarde ! » · « C'est vrai, ça ? » · « C'était y'a 27 ans. » · « T'étais déjà là en 99 ? » · « T'étais déjà vieille. » | T1 (court), T2 (court), T3, T4 |
 | `tino_1.mp3` (1,6 s) | TINO | « Raconte-nous, Mma ! » (le « Mma » est nasal, l'ASR le rate) | TI1 |
 
-**Manque pour raconter l'histoire** : N2, N4, N5, N6 (la narration de la Nanna), N7, N8, TI2, T5.
+### Prises reçues (8/12/2026) — texte réécrit par l'auteur
+| Fichier | Voix | Contenu | Couvre |
+|---|---|---|---|
+| `nanna_3.mp3` (19,6 s) | NANNA | « En 99, ya weldi… un monsieur, wallah, il rêvait d'un train… qui allait sortir le Niger de sa prison de sable, pour l'emmener jusqu'à la mer… Le Niger, le Bénin, le Burkina… ils signent tous… Et moi, ya weldi… c'est moi qui conduisais le train ! » | N2 |
+| `nanna_4.mp3` (34,5 s) | NANNA | « Michel Rocard… l'ancien Premier ministre… lui aussi, il s'engage. Mais le train… il coûte des milliards ! Et l'argent… il vient pas. En 2014… Bolloré lance son propre chantier. Sans eux… Bosio, il dit : « On nous a volé le projet ! » Et depuis… procès sur procès ! Des années et des années… Jusqu'à arriver à cette conclusion… Mais ya weldi… une gifle, ça règle rien ! Hahaha ! La claquette, elle, c'est l'éducation ! Hahaha ! » | N4, N5, N6, N7, N8 |
+| `tino_2.mp3` (1,7 s) | TINO | « Et la gifle, alors ? » | TI2 |
+| `taz_2.mp3` (1,4 s) | TAZ | « …Et la claquette ? » | T5 |
 
-## Montage partie 1 v2 (0–38,3 s) — `motion/ep02.html` + `ep02-events.json` + `ep02_mix.py`
-Usage **privé** (vidéo montrée à des amis, pas publiée) : on utilise la vraie vidéo de la gifle, filigrane CLPRESS conservé, et plus d'étiquette « contenu IA ».
+Le nouveau texte ne dit plus « les pays : pas d'exclusivité » ni « aucun tribunal ne l'a dit ». Les deux reviennent **à l'écran, sans voix** : cartes « BOSIO (Africarail) : on nous a volé le projet » / « LES PAYS : l'accord de 1999 ne donnait pas d'exclusivité », puis tampon « LE VOL ? NON PROUVÉ — Aucun tribunal ne l'a reconnu à ce jour ».
+
+## Montage complet v1 (0–103,2 s) — `motion/ep02.html` + `ep02-events.json` + `ep02_mix.py`
+Usage **privé** (vidéo montrée à des amis, pas publiée) : vraie vidéo de la gifle, filigrane CLPRESS conservé, pas d'étiquette « contenu IA ».
 | Temps | Plan | Son |
 |---|---|---|
-| 0–6,9 | Vraie vidéo de la gifle (CLPRESS, extrait 1,5–8,4 s), sous-titre « Vous avez volé Michel Rocard ! » | Son d'origine nivelé |
-| 6,9–10 | La vidéo rétrécit dans le téléphone de Taz, au salon | Son passé « haut-parleur » · « Khalti, regarde ! » · « C'est vrai ça ? » |
-| 10–16,1 | Nanna, Taz, Tino | N1 · « C'était y'a 27 ans ! » · « Raconte-nous, Mma ! » |
+| 0–6,9 | Vraie vidéo de la gifle (CLPRESS), sous-titre « Vous avez volé Michel Rocard ! » | Son d'origine nivelé |
+| 6,9–16,1 | La vidéo rétrécit dans le téléphone de Taz · Nanna, Taz, Tino | « Khalti, regarde ! » … « Raconte-nous, Mma ! » |
 | 16,1–17,7 | Plongée dans l'œil de la Nanna | Whoosh, riser |
-| 17,7–25,7 | **1999 en diorama 3D** : chute à travers les nuages, « 1999 » qui s'écrase, le Niger qui surgit, dunes qui l'emmurent, rail posé traverse par traverse de Niamey à Cotonou, petit train de la Nanna, éclaboussure dans l'Atlantique, grue qui révèle toute la ligne | Vrai vent, vrai train à vapeur, vrai sifflet, vraies vagues |
-| 25,7–30,3 | Train dans le désert, Nanna conductrice | Vraie locomotive + vrai sifflet |
-| 30,3–34,3 | Taz choqué | « T'étais déjà là en 99 ? » · « T'étais déjà vieille ! » |
-| 34,3–38,3 | Claquette | « Skout wlidi, wella ma takoulch ! » |
-
-Quand N2 arrive : allonger la carte + le train à la durée de N2 (~10 s) et décaler la suite.
+| 17,7–37,1 | **1999 en diorama 3D**, calé sur N2 : nuages, « 1999 » qui s'écrase, ligne de rêve lumineuse, le Niger qui surgit, dunes, plongée vers la mer, rebond Niger/Bénin/Burkina, 3 tampons « SIGNÉ », rail posé de Niamey à Cotonou, petit train, éclaboussure | Vent, vagues, train à vapeur, sifflet (vrais enregistrements) |
+| 37,1–41,7 | Train dans le désert, Nanna conductrice | Vraie locomotive + sifflet |
+| 41,7–48,3 | Taz : « T'étais déjà vieille ! » · claquette « Skout wlidi » | Scratch, claquette |
+| 48,3–53,9 | Retour dans le rêve : bureau, **Rocard en silhouette** de dos, Nanna sert le thé (N4) | Machine à écrire |
+| 53,9–60,8 | Carte : « DES MILLIARDS », pluie de pièces qui repartent, rail qui s'effondre, petit train qui coule (N4) | Pièces, cha-ching, trombone |
+| 60,8–65,6 | « 2014 », ligne noire et jaune « CHANTIER BOLLORÉ », le panneau « AFRICARAIL » tombe à « sans eux » | Tampon, chantier, chute |
+| 65,6–68,7 | Cartes : version Bosio / version des pays (texte, pas de voix ajoutée) | Papier |
+| 68,7–73,7 | Compteur 2015→2026, marteau, tampons PLAINTE / ARBITRAGE / APPEL / ENCORE ? | Marteau de juge |
+| 73,7–75,8 | « …cette conclusion » : vraie gifle au ralenti | Son réel ralenti, battement de cœur |
+| 75,8–78,3 | Arrêt sur image : **LE VOL ? NON PROUVÉ** — aucun tribunal ne l'a reconnu à ce jour | Tampon |
+| 78,3–89,4 | Salon : « Et la gifle, alors ? » · « une gifle, ça règle rien ! » · « …Et la claquette ? » · « La claquette, elle, c'est l'éducation ! » (claquette levée, Taz se protège) | Rires de la Nanna |
+| 89,4–99,2 | Nanna devant la vraie vidéo au ralenti : « Certaines histoires, ça disparaît jamais. Jamais ! » (clin d'œil) | Foule lointaine ralentie |
+| 99,2–103,2 | Carte de fin : cri → OUI · vol → NON PROUVÉ · une gifle ne règle rien · sources | |
 
 ## Vidéo de la gifle (référence)
 `ref_gifle_CLPRESS.mp4` : images de l'agence **CLPRESS** (logo incrusté). Déroulé : poignée de main proposée (~2–3 s), gifle (~3–4 s), doigt pointé + « Vous avez volé Michel Rocard » (~6 s), police (~7 s).

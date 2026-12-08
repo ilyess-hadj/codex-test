@@ -1,22 +1,531 @@
 {
  "fps": 60,
- "end": 38.3,
+ "end": 103.2,
  "shots": [
-  {"t": 0.0, "k": "clip"}, {"t": 6.9, "k": "taz1"}, {"t": 10.0, "k": "n1"},
-  {"t": 12.3, "k": "taz2"}, {"t": 14.2, "k": "tino1"}, {"t": 16.1, "k": "dive"}, {"t": 17.7, "k": "map"},
-  {"t": 25.7, "k": "train"}, {"t": 28.3, "k": "cab"}, {"t": 30.3, "k": "taz3"}, {"t": 34.3, "k": "skout"}, {"t": 36.9, "k": "out"}
+  {
+   "t": 0,
+   "k": "clip"
+  },
+  {
+   "t": 6.9,
+   "k": "taz1"
+  },
+  {
+   "t": 10.0,
+   "k": "n1"
+  },
+  {
+   "t": 12.3,
+   "k": "taz2"
+  },
+  {
+   "t": 14.2,
+   "k": "tino1"
+  },
+  {
+   "t": 16.1,
+   "k": "dive"
+  },
+  {
+   "t": 17.7,
+   "k": "map"
+  },
+  {
+   "t": 37.1,
+   "k": "train"
+  },
+  {
+   "t": 39.7,
+   "k": "cab"
+  },
+  {
+   "t": 41.7,
+   "k": "taz3"
+  },
+  {
+   "t": 45.7,
+   "k": "skout"
+  },
+  {
+   "t": 48.3,
+   "k": "dive2"
+  },
+  {
+   "t": 48.9,
+   "k": "rocard"
+  },
+  {
+   "t": 53.9,
+   "k": "money"
+  },
+  {
+   "t": 60.8,
+   "k": "y2014"
+  },
+  {
+   "t": 65.6,
+   "k": "bosio"
+  },
+  {
+   "t": 68.7,
+   "k": "proces"
+  },
+  {
+   "t": 73.7,
+   "k": "concl"
+  },
+  {
+   "t": 75.8,
+   "k": "verdict"
+  },
+  {
+   "t": 78.3,
+   "k": "tino2"
+  },
+  {
+   "t": 80.0,
+   "k": "n7"
+  },
+  {
+   "t": 83.4,
+   "k": "taz4"
+  },
+  {
+   "t": 84.8,
+   "k": "n8"
+  },
+  {
+   "t": 89.4,
+   "k": "final"
+  },
+  {
+   "t": 99.2,
+   "k": "end"
+  }
  ],
- "clip": {"src0": 1.5, "fps": 30, "frames": 252, "pull": [6.9, 7.7], "quote": [4.75, 6.75]},
- "map0": 17.7, "honk": [26.6, 29.2], "slipper": 34.45, "fadeOut": 37.5,
+ "clip": {
+  "src0": 1.5,
+  "fps": 30,
+  "frames": 252,
+  "pull": [
+   6.9,
+   7.7
+  ],
+  "quote": [
+   4.75,
+   6.75
+  ]
+ },
+ "map0": 17.7,
+ "honk": [
+  38.0,
+  40.6
+ ],
+ "slipper": 45.85,
+ "fadeOut": 102.2,
  "lines": [
-  {"who": "taz",   "file": "taz_1.mp3",   "src": 0.08, "d": 1.18, "t": 7.25, "text": "Khalti, regarde !", "hl": ["regarde"]},
-  {"who": "taz",   "file": "taz_1.mp3",   "src": 1.74, "d": 0.54, "t": 9.0,  "text": "C'est vrai ça ?", "hl": ["vrai"]},
-  {"who": "nanna", "file": "nanna_1.mp3", "src": 0.16, "d": 1.74, "t": 10.25, "text": "J'étais là quand ça s'est passé, wlidi.", "hl": ["là", "wlidi"]},
-  {"who": "taz",   "file": "taz_1.mp3",   "src": 2.76, "d": 1.30, "t": 12.5, "text": "C'était y'a 27 ans !", "hl": ["27"]},
-  {"who": "tino",  "file": "tino_1.mp3",  "src": 0.0,  "d": 1.6,  "t": 14.35, "text": "Raconte-nous, Mma !", "hl": ["Mma"]},
-  {"who": "taz",   "file": "taz_1.mp3",   "src": 4.44, "d": 1.76, "t": 30.5, "text": "T'étais déjà là en 99 ?", "hl": ["99"]},
-  {"who": "taz",   "file": "taz_1.mp3",   "src": 6.58, "d": 1.44, "t": 32.55, "text": "T'étais déjà vieille !", "hl": ["vieille"], "red": true},
-  {"who": "nanna", "file": "nanna_1.mp3", "src": 2.80, "d": 0.72, "t": 34.6, "text": "Skout wlidi,", "hl": ["Skout"], "red": true},
-  {"who": "nanna", "file": "nanna_1.mp3", "src": 3.80, "d": 0.82, "t": 35.55, "text": "wella ma takoulch !", "hl": ["takoulch"], "red": true}
+  {
+   "who": "taz",
+   "file": "taz_1.mp3",
+   "src": 0.08,
+   "d": 1.18,
+   "t": 7.25,
+   "text": "Khalti, regarde !",
+   "hl": [
+    "regarde"
+   ]
+  },
+  {
+   "who": "taz",
+   "file": "taz_1.mp3",
+   "src": 1.74,
+   "d": 0.54,
+   "t": 9.0,
+   "text": "C'est vrai ça ?",
+   "hl": [
+    "vrai"
+   ]
+  },
+  {
+   "who": "nanna",
+   "file": "nanna_1.mp3",
+   "src": 0.16,
+   "d": 1.74,
+   "t": 10.25,
+   "text": "J'étais là quand ça s'est passé, wlidi.",
+   "hl": [
+    "là",
+    "wlidi"
+   ]
+  },
+  {
+   "who": "taz",
+   "file": "taz_1.mp3",
+   "src": 2.76,
+   "d": 1.3,
+   "t": 12.5,
+   "text": "C'était y'a 27 ans !",
+   "hl": [
+    "27"
+   ]
+  },
+  {
+   "who": "tino",
+   "file": "tino_1.mp3",
+   "src": 0.0,
+   "d": 1.6,
+   "t": 14.35,
+   "text": "Raconte-nous, Mma !",
+   "hl": [
+    "Mma"
+   ]
+  },
+  {
+   "who": "taz",
+   "file": "taz_1.mp3",
+   "src": 4.44,
+   "d": 1.76,
+   "t": 41.9,
+   "text": "T'étais déjà là en 99 ?",
+   "hl": [
+    "99"
+   ]
+  },
+  {
+   "who": "taz",
+   "file": "taz_1.mp3",
+   "src": 6.58,
+   "d": 1.44,
+   "t": 43.95,
+   "text": "T'étais déjà vieille !",
+   "hl": [
+    "vieille"
+   ],
+   "red": true
+  },
+  {
+   "who": "nanna",
+   "file": "nanna_1.mp3",
+   "src": 2.8,
+   "d": 0.72,
+   "t": 46.0,
+   "text": "Skout wlidi,",
+   "hl": [
+    "Skout"
+   ],
+   "red": true
+  },
+  {
+   "who": "nanna",
+   "file": "nanna_1.mp3",
+   "src": 3.8,
+   "d": 0.82,
+   "t": 46.95,
+   "text": "wella ma takoulch !",
+   "hl": [
+    "takoulch"
+   ],
+   "red": true
+  }
+ ],
+ "mapB0": 53.9,
+ "voice": [
+  {
+   "file": "nanna_3.mp3",
+   "src": 0.0,
+   "d": 19.5,
+   "t": 18.0
+  },
+  {
+   "file": "nanna_4.mp3",
+   "src": 0.0,
+   "d": 26.5,
+   "t": 48.9
+  },
+  {
+   "file": "tino_2.mp3",
+   "src": 0.24,
+   "d": 1.16,
+   "t": 78.6
+  },
+  {
+   "file": "nanna_4.mp3",
+   "src": 26.95,
+   "d": 3.05,
+   "t": 80.05
+  },
+  {
+   "file": "taz_2.mp3",
+   "src": 0.18,
+   "d": 0.82,
+   "t": 83.6
+  },
+  {
+   "file": "nanna_4.mp3",
+   "src": 30.0,
+   "d": 4.45,
+   "t": 85.0
+  },
+  {
+   "file": "nanna_2.mp3",
+   "src": 0.1,
+   "d": 8.5,
+   "t": 89.8
+  }
+ ],
+ "caps": [
+  {
+   "who": "nanna",
+   "t": 18.12,
+   "d": 1.86,
+   "text": "En 99, ya weldi…",
+   "hl": [
+    "99"
+   ]
+  },
+  {
+   "who": "nanna",
+   "t": 21.18,
+   "d": 2.92,
+   "text": "Un monsieur, wallah, il rêvait d'un train…",
+   "hl": [
+    "train"
+   ]
+  },
+  {
+   "who": "nanna",
+   "t": 24.54,
+   "d": 2.96,
+   "text": "Un train qui allait sortir le Niger de sa prison de sable,",
+   "hl": [
+    "Niger",
+    "prison"
+   ]
+  },
+  {
+   "who": "nanna",
+   "t": 27.5,
+   "d": 1.94,
+   "text": "pour l'emmener jusqu'à la mer…",
+   "hl": [
+    "mer"
+   ]
+  },
+  {
+   "who": "nanna",
+   "t": 30.28,
+   "d": 2.3,
+   "text": "Le Niger, le Bénin, le Burkina…",
+   "hl": [
+    "Niger",
+    "Bénin",
+    "Burkina"
+   ]
+  },
+  {
+   "who": "nanna",
+   "t": 32.94,
+   "d": 1.3,
+   "text": "ils signent tous…",
+   "hl": [
+    "signent"
+   ]
+  },
+  {
+   "who": "nanna",
+   "t": 34.34,
+   "d": 1.04,
+   "text": "Et moi, ya weldi…"
+  },
+  {
+   "who": "nanna",
+   "t": 35.7,
+   "d": 1.68,
+   "text": "c'est moi qui conduisais le train !",
+   "hl": [
+    "train"
+   ]
+  },
+  {
+   "who": "nanna",
+   "t": 49.04,
+   "d": 3.16,
+   "text": "Michel Rocard… l'ancien Premier ministre, ya weldi…",
+   "hl": [
+    "Michel",
+    "Rocard"
+   ]
+  },
+  {
+   "who": "nanna",
+   "t": 52.56,
+   "d": 1.18,
+   "text": "lui aussi, il s'engage."
+  },
+  {
+   "who": "nanna",
+   "t": 54.52,
+   "d": 2.5,
+   "text": "Mais le train… il coûte des milliards !",
+   "hl": [
+    "milliards"
+   ],
+   "red": true
+  },
+  {
+   "who": "nanna",
+   "t": 57.44,
+   "d": 1.78,
+   "text": "Et l'argent… wallah, il vient pas.",
+   "hl": [
+    "pas"
+   ]
+  },
+  {
+   "who": "nanna",
+   "t": 60.76,
+   "d": 2.88,
+   "text": "En 2014… Bolloré lance son propre chantier.",
+   "hl": [
+    "2014",
+    "Bolloré"
+   ]
+  },
+  {
+   "who": "nanna",
+   "t": 64.06,
+   "d": 1.14,
+   "text": "Sans eux…",
+   "hl": [
+    "Sans",
+    "eux"
+   ],
+   "red": true
+  },
+  {
+   "who": "nanna",
+   "t": 65.74,
+   "d": 2.54,
+   "text": "Bosio, il dit : «On nous a volé le projet !»",
+   "hl": [
+    "volé"
+   ]
+  },
+  {
+   "who": "nanna",
+   "t": 68.74,
+   "d": 2.72,
+   "text": "Et depuis, ya weldi… procès sur procès !",
+   "hl": [
+    "procès"
+   ]
+  },
+  {
+   "who": "nanna",
+   "t": 71.84,
+   "d": 1.54,
+   "text": "Des années et des années…"
+  },
+  {
+   "who": "nanna",
+   "t": 73.74,
+   "d": 1.56,
+   "text": "Jusqu'à arriver à cette conclusion…",
+   "hl": [
+    "conclusion"
+   ]
+  },
+  {
+   "who": "tino",
+   "t": 78.6,
+   "d": 1.16,
+   "text": "Et la gifle, alors ?",
+   "hl": [
+    "gifle"
+   ]
+  },
+  {
+   "who": "nanna",
+   "t": 80.05,
+   "d": 1.0,
+   "text": "Mais ya weldi…"
+  },
+  {
+   "who": "nanna",
+   "t": 81.1,
+   "d": 1.25,
+   "text": "une gifle, ça règle rien !",
+   "hl": [
+    "rien"
+   ],
+   "red": true
+  },
+  {
+   "who": "nanna",
+   "t": 82.4,
+   "d": 0.7,
+   "text": "Hahaha !"
+  },
+  {
+   "who": "taz",
+   "t": 83.6,
+   "d": 0.82,
+   "text": "…Et la claquette ?",
+   "hl": [
+    "claquette"
+   ]
+  },
+  {
+   "who": "nanna",
+   "t": 85.0,
+   "d": 1.5,
+   "text": "La claquette,",
+   "hl": [
+    "claquette"
+   ]
+  },
+  {
+   "who": "nanna",
+   "t": 86.6,
+   "d": 1.6,
+   "text": "elle, c'est l'éducation !",
+   "hl": [
+    "l'éducation"
+   ]
+  },
+  {
+   "who": "nanna",
+   "t": 88.4,
+   "d": 0.7,
+   "text": "Hahaha !"
+  },
+  {
+   "who": "nanna",
+   "t": 89.9,
+   "d": 0.86,
+   "text": "Ya wlidi,"
+  },
+  {
+   "who": "nanna",
+   "t": 91.16,
+   "d": 3.16,
+   "text": "certaines histoires, ça disparaît jamais."
+  },
+  {
+   "who": "nanna",
+   "t": 94.6,
+   "d": 0.64,
+   "text": "Jamais !",
+   "hl": [
+    "Jamais"
+   ],
+   "red": true
+  },
+  {
+   "who": "nanna",
+   "t": 95.76,
+   "d": 2.62,
+   "text": "Ça attend seulement le prochain qui va venir raconter."
+  }
  ]
 }

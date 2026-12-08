@@ -21,11 +21,13 @@ const server = http.createServer((q, r) => {
   await p.goto(`http://localhost:${port}/${process.env.PAGE || 'index.html'}`);
   await p.waitForFunction('window.READY === true', null, { timeout: 120000 });
   const t0 = Date.now();
-  for (let i = from; i <= to; i += step) {
+  const list = process.env.TIMES ? process.env.TIMES.split(',').map((x) => Math.round(+x * ev.fps)) : null;
+  for (let i = from; list ? list.length : i <= to; i += step) {
+    if (list) i = list.shift();
     if (process.env.SKIP && fs.existsSync(path.join(out, `f_${String(i).padStart(6, "0")}.png`))) continue;
     const n = await p.evaluate(([t, i]) => window.renderAt(t, i), [i / ev.fps, i]);
     await p.screenshot({ path: path.join(out, `f_${String(i).padStart(6, '0')}.png`), clip: { x: 0, y: 0, width: 1080, height: 1920 } });
-    if ((i - from) % (step * 30) === 0) console.log(`frame ${i} t=${(i / ev.fps).toFixed(2)} samples=${n} elapsed=${((Date.now() - t0) / 1000).toFixed(1)}s`);
+    if (!list && (i - from) % (step * 30) === 0) console.log(`frame ${i} t=${(i / ev.fps).toFixed(2)} samples=${n} elapsed=${((Date.now() - t0) / 1000).toFixed(1)}s`);
   }
   console.log('done', ((Date.now() - t0) / 1000).toFixed(1) + 's');
   await b.close(); server.close();
