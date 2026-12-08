@@ -21,5 +21,5 @@ Avant publication : vérifier que la licence Epidemic Sound / vidIQ du compte co
 
 ## Épisode 02 (usage privé, projection entre amis)
 - `ref_gifle_CLPRESS.mp4` : vidéo de la gifle (CLPRESS), filigrane conservé. Extrait 1,5–9,9 s → `assets/gifle/` (hors git).
-- `assets/real/` (Epidemic Sound via Higgsfield, hors git) : « Trains, Steam, Train, Pass By, Desert, Close » · « Trains, Horn, Train Whistle, Old » · « Water, Wave, Ocean, Waves On Shore, Beach, Close » · « Swooshes, Whoosh, Organic, Wind, Strong ». · « Gavel Hit, Courtroom, Single 01 » (gavel.mp3) · « Coins, Handful, Drop Onto Wood » (coins.mp3).
+- `assets/real/` (Epidemic Sound via Higgsfield, hors git) : « Trains, Steam, Train, Pass By, Desert, Close » · « Trains, Horn, Train Whistle, Old » · « Water, Wave, Ocean, Waves On Shore, Beach, Close » · « Swooshes, Whoosh, Organic, Wind, Strong » · « Trains, Steam, Locomotive, Departure » (steam_departure.mp3, le tchiki-tchou) · « Trains, Steam, Engine, Loop » (chug_loop.mp3). · « Gavel Hit, Courtroom, Single 01 » (gavel.mp3) · « Coins, Handful, Drop Onto Wood » (coins.mp3).
 - `assets/real/` (bibliothèque vidIQ, hors git) : sad_trombone.wav, record_scratch.wav, cha_ching.wav.

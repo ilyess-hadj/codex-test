@@ -99,9 +99,10 @@ duck = 1 - 0.55 * vact
 bedmix = (bed * (1 - dw)[:, None] + echo * dw[:, None] * 1.4) * (on * duck)[:, None]
 mix += bedmix * 10 ** (-9 / 20)
 
-def real(name, t, db, src=0.0, dur=None, fi=0.2, fo=0.4, lp=None):
+def real(name, t, db, src=0.0, dur=None, fi=0.2, fo=0.4, lp=None, norm=None):
     x = load('real/' + name)[int(src * SR):]
     if dur: x = x[:int(dur * SR)]
+    if norm is not None: x = x * (10 ** (norm / 20) / max(1e-9, np.sqrt((x ** 2).mean())))   # to a fixed RMS before gain
     if lp: x = sosfilt(butter(2, lp, 'low', fs=SR, output='sos'), x, axis=0)
     put(mix, x, t, db, fo=fo, fi=fi)
 
@@ -123,7 +124,7 @@ for k in range(8): place('whoosh-short-low-01.wav', M0 + 8.9 + k * 0.13, -24)
 real('waves.mp3', M0 + 10.6, -9, src=2.6, dur=2.6, fi=0.4, fo=0.8)              # « jusqu'à la mer »
 for c in (12.6, 13.5, 14.3): place('boom-wood-thud-01.wav', M0 + c, -14, align='peak'); place('paper_slap_med.wav', M0 + c, -14, align='peak')
 for c in (15.35, 15.65, 15.95): place('stamp.wav', M0 + c, -6, align='peak')      # SIGNÉ ×3
-real('train_desert.mp3', M0 + 16.3, -2, src=10.0, dur=2.6, fi=0.4, fo=0.3, lp=2500)  # the little train, chugging
+real('steam_departure.mp3', M0 + 16.3, -4, src=64.0, dur=2.6, fi=0.3, fo=0.3, lp=3000, norm=-20)  # the little train: real steam chuffs
 real('whistle.mp3', M0 + 16.6, -9, dur=1.4, fo=0.3)
 for k in range(19): place('typewriter-single-key-01.wav', M0 + 16.4 + k * 0.11, -24)   # sleepers clicking in
 real('waves.mp3', M0 + 18.3, -3, src=2.6, dur=1.6, fi=0.05, fo=0.6)              # reaching the Atlantic
@@ -131,7 +132,8 @@ place('boom-dramatic-reveal-01.wav', M0 + 18.55, -12, align='peak')
 real('wind.mp3', 36.6, -12, src=1.6, dur=0.9, fi=0.05, fo=0.3)                   # whip to the train
 
 # ---- the train in the desert: the real locomotive + whistle ----
-real('train_desert.mp3', 36.95, 2, src=13.0, dur=4.9, fi=0.15, fo=0.4)
+real('steam_departure.mp3', 36.95, 0, src=60.0, dur=4.9, fi=0.15, fo=0.4, norm=-18)   # the real « tchiki-tchou » of a steam engine
+real('train_desert.mp3', 36.95, -10, src=13.0, dur=4.9, fi=0.3, fo=0.4)                 # a little rail rumble under it
 for h in EV['honk']: real('whistle.mp3', h - 0.05, -4, dur=1.5, fi=0.01, fo=0.25)
 
 # ---- back to the salon: the record stops, then the slipper ----
